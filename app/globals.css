@@ -378,10 +378,42 @@ body {
   50% { transform: translateY(-8px); }
 }
 
-/* Careers: portrait reel. Reduced motion shows the poster instead of playing. */
+/* Careers: Life at Hexa reel (components/life-reel.tsx), a vertical feed that
+   snaps one slide at a time. Reduced motion shows posters instead of playing. */
 @media (prefers-reduced-motion: reduce) {
   .reel video { display: none; }
 }
+.reel-feed { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.reel-feed::-webkit-scrollbar { display: none; }
+.reel-feed:focus-visible { outline: 2px solid #FF6DB8; outline-offset: -4px; border-radius: 26px; }
+.reel-photo { animation: reel-pan 14s ease-in-out infinite alternate; }
+@keyframes reel-pan {
+  from { object-position: 0% 50%; transform: scale(1.04); }
+  to { object-position: 100% 50%; transform: scale(1.12); }
+}
+.reel-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  text-shadow: 0 1px 6px rgba(8, 8, 24, 0.6);
+  filter: drop-shadow(0 2px 6px rgba(8, 8, 24, 0.45));
+  transition: transform 0.15s ease;
+}
+.reel-action:active { transform: scale(0.9); }
+.reel-liked { animation: like-pop 0.4s cubic-bezier(0.2, 0.8, 0.2, 1.4); }
+@keyframes like-pop { 0% { transform: scale(0.6); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+.reel-burst { animation: heart-burst 0.8s ease-out forwards; filter: drop-shadow(0 6px 24px rgba(255, 59, 107, 0.6)); pointer-events: none; }
+@keyframes heart-burst {
+  0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0; }
+  25% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+  60% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -60%) scale(1.05); opacity: 0; }
+}
+.reel-hint { animation: hint-bob 1.6s ease-in-out infinite; }
+@keyframes hint-bob { 50% { transform: translate(-50%, 6px); } }
 
 /* Platform (/hexa-intelligence): hexagon app tiles */
 .app-hex { clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0% 50%); }
