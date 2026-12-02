@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Award, GraduationCap, Globe2, HeartHandshake, UserRound } from 'lucide-react';
-import { PageHero, SectionHeader } from '@/components/blocks';
+import { SectionHeader } from '@/components/blocks';
 import JobsEmbed from '@/components/jobs-embed';
 import SeoBreadcrumbs from '@/components/seo-breadcrumbs';
-import { GROUP_MARKET_COUNT, JOBS_URL, RETENTION, TALENT_NETWORK_URL } from '@/lib/site';
+import { JOBS_URL, RETENTION, TALENT_NETWORK_URL } from '@/lib/site';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata(
@@ -11,13 +11,6 @@ export const metadata = pageMetadata(
   'Careers at Hexa: Open Roles and the Hexa Talent Network',
   'Finance and Technology careers at Hexa, part of the Hexamatics Group since 2002. See open roles, updated live, or join the Hexa Talent Network and hear when a role fits you.',
 );
-
-const heroFacts = [
-  { figure: RETENTION, label: 'Team retention, FY26' },
-  { figure: 'ACCA', label: 'Approved Employer' },
-  { figure: String(GROUP_MARKET_COUNT), label: 'Markets with group operations' },
-  { figure: '2002', label: 'Group operating since' },
-];
 
 const reasons = [
   {
@@ -134,28 +127,52 @@ function Honeycomb() {
 export default function CareersPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Careers at Hexa"
-        title={
-          <>
-            Do the work growing companies <span className="gradient-text">run on.</span>
-          </>
-        }
-        subline="Finance and Technology careers inside real client operations, with a written training path and a group that has operated since 2002."
-        video={{ src: '/careers/team-hero.mp4', poster: '/careers/team-hero-poster.jpg' }}
-        primary={{ label: 'See open roles', href: '#roles' }}
-        secondary={{ label: 'Join the Hexa Talent Network', href: '#talent-network' }}
-      >
-        <dl className="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          {heroFacts.map((f) => (
-            <div key={f.label} className="glass px-5 py-5 sm:px-6 sm:py-6">
-              <dt className="sr-only">{f.label}</dt>
-              <dd className="gradient-text text-3xl sm:text-4xl font-bold tracking-tight">{f.figure}</dd>
-              <dd className="mt-2 text-sm text-on-dark-muted leading-snug">{f.label}</dd>
+      <section id="talent-network" className="section-dark pt-[136px] pb-20 md:pt-[168px] md:pb-28">
+        <div className="hero-video" style={{ backgroundImage: 'url(/careers/team-hero-poster.jpg)' }} aria-hidden>
+          <video autoPlay muted loop playsInline preload="metadata" poster="/careers/team-hero-poster.jpg">
+            <source src="/careers/team-hero.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div className="blob blob-magenta w-[520px] h-[520px] -top-48 -left-40" aria-hidden />
+        <div className="blob blob-purple w-[560px] h-[560px] -bottom-48 -right-40" aria-hidden />
+        <div className="container-hexa grid gap-14 lg:grid-cols-2 lg:items-center">
+          <div>
+            <p className="eyebrow mb-4">Hexa Talent Network</p>
+            <h1 className="text-[2.4rem] leading-[1.08] sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight">
+              The right role may not exist yet. <span className="gradient-text">Be first in line when it does.</span>
+            </h1>
+            <p className="mt-6 text-lg text-on-dark-muted leading-relaxed max-w-xl">
+              The Hexamatics Group recruits for its own teams and for client companies across its markets. Register once
+              with your CV and our recruiters will contact you when a role fits, without you applying each time.
+            </p>
+
+            <ol className="mt-10 space-y-5">
+              {steps.map((s, i) => (
+                <li key={s.title} className="flex gap-4">
+                  <span className="flex-none inline-flex items-center justify-center w-10 h-10 rounded-full bg-hexa-ink border border-white/20 text-sm font-bold">
+                    <span className="gradient-text">0{i + 1}</span>
+                  </span>
+                  <div>
+                    <h3 className="font-bold text-white">{s.title}</h3>
+                    <p className="mt-1 text-on-dark-muted leading-relaxed">{s.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <div className="mt-10 flex flex-col sm:flex-row gap-3">
+              <a href={TALENT_NETWORK_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                Join the Hexa Talent Network <ArrowRight className="w-4 h-4" aria-hidden />
+              </a>
+              <Link href="#roles" className="btn btn-ghost-dark">
+                See open roles
+              </Link>
             </div>
-          ))}
-        </dl>
-      </PageHero>
+          </div>
+
+          <Honeycomb />
+        </div>
+      </section>
       <SeoBreadcrumbs items={[{ name: 'Careers', path: '/careers' }]} />
 
       <section className="section">
@@ -230,7 +247,7 @@ export default function CareersPage() {
               <a href={JOBS_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
                 Browse every role <ArrowUpRight className="w-4 h-4" aria-hidden />
               </a>
-              <a href="#talent-network" className="btn btn-ghost-light">
+              <a href={TALENT_NETWORK_URL} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-light">
                 No match yet? Join the network
               </a>
             </div>
@@ -241,47 +258,6 @@ export default function CareersPage() {
         </div>
       </section>
 
-      <section id="talent-network" className="section-dark section">
-        <div className="blob blob-magenta w-[520px] h-[520px] -top-48 -left-40" aria-hidden />
-        <div className="blob blob-purple w-[560px] h-[560px] -bottom-48 -right-40" aria-hidden />
-        <div className="container-hexa grid gap-14 lg:grid-cols-2 lg:items-center">
-          <div>
-            <p className="eyebrow mb-4">Hexa Talent Network</p>
-            <h2 className="text-3xl sm:text-[2.75rem] leading-[1.1] font-bold tracking-tight">
-              The right role may not exist yet. <span className="gradient-text">Be first in line when it does.</span>
-            </h2>
-            <p className="mt-6 text-lg text-on-dark-muted leading-relaxed max-w-xl">
-              The Hexamatics Group recruits for its own teams and for client companies across its markets. Register once
-              with your CV and our recruiters will contact you when a role fits, without you applying each time.
-            </p>
-
-            <ol className="mt-10 space-y-5">
-              {steps.map((s, i) => (
-                <li key={s.title} className="flex gap-4">
-                  <span className="flex-none inline-flex items-center justify-center w-10 h-10 rounded-full bg-hexa-ink border border-white/20 text-sm font-bold">
-                    <span className="gradient-text">0{i + 1}</span>
-                  </span>
-                  <div>
-                    <h3 className="font-bold text-white">{s.title}</h3>
-                    <p className="mt-1 text-on-dark-muted leading-relaxed">{s.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-
-            <div className="mt-10 flex flex-col sm:flex-row gap-3">
-              <a href={TALENT_NETWORK_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                Join the Hexa Talent Network <ArrowRight className="w-4 h-4" aria-hidden />
-              </a>
-              <Link href="#roles" className="btn btn-ghost-dark">
-                See open roles
-              </Link>
-            </div>
-          </div>
-
-          <Honeycomb />
-        </div>
-      </section>
     </>
   );
 }
