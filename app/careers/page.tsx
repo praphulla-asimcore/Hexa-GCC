@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Award, GraduationCap, Globe2, HeartHandshake, UserRound } from 'lucide-react';
 import { PageHero, SectionHeader } from '@/components/blocks';
@@ -143,6 +142,7 @@ export default function CareersPage() {
           </>
         }
         subline="Finance and Technology careers inside real client operations, with a written training path and a group that has operated since 2002."
+        video={{ src: '/careers/team-hero.mp4', poster: '/careers/team-hero-poster.jpg' }}
         primary={{ label: 'See open roles', href: '#roles' }}
         secondary={{ label: 'Join the Hexa Talent Network', href: '#talent-network' }}
       >
@@ -159,20 +159,37 @@ export default function CareersPage() {
       <SeoBreadcrumbs items={[{ name: 'Careers', path: '/careers' }]} />
 
       <section className="section">
-        <div className="container-hexa grid gap-12 lg:grid-cols-[1.05fr_1fr] lg:items-center">
-          <figure className="relative">
-            <div className="absolute -inset-3 rounded-[24px] opacity-70 blur-2xl" style={{ background: 'var(--hexa-gradient)' }} aria-hidden />
-            <div className="relative overflow-hidden rounded-[20px] border border-white/40 shadow-2xl">
-              <Image
-                src="/careers/team.jpg"
-                alt="Members of the Hexa team outside the delivery centre"
-                width={1600}
-                height={900}
-                className="w-full h-auto"
-                priority
-              />
+        <div className="container-hexa grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:items-center">
+          <figure className="relative mx-auto w-full max-w-[340px] lg:max-w-[360px] py-6">
+            {/* A tilted gradient card behind the reel, and a soft glow under it */}
+            <div className="absolute inset-y-6 inset-x-0 rounded-[36px] rotate-[5deg] opacity-90" style={{ background: 'var(--hexa-gradient)' }} aria-hidden />
+            <div className="absolute inset-10 rounded-[36px] blur-3xl opacity-60" style={{ background: 'var(--hexa-gradient)' }} aria-hidden />
+            <div
+              className="reel relative -rotate-[2deg] aspect-[9/16] overflow-hidden rounded-[32px] border-[6px] border-hexa-ink bg-hexa-ink shadow-[0_30px_80px_rgba(8,8,24,0.35)]"
+              style={{ backgroundImage: 'url(/careers/team-reel-poster.jpg)', backgroundSize: 'cover', backgroundPosition: 'center' }}
+            >
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                poster="/careers/team-reel-poster.jpg"
+                className="absolute inset-0 w-full h-full object-cover"
+                aria-label="The Hexa team gathered outside the delivery centre"
+              >
+                <source src="/careers/team-reel.mp4" type="video/mp4" />
+              </video>
+              <span className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-hexa-ink/60 backdrop-blur px-3 py-1.5 text-xs font-bold text-white">
+                <span className="live-dot !bg-[#FF3B6B]" aria-hidden />
+                Life at Hexa
+              </span>
+              <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-hexa-ink/80 to-transparent" aria-hidden />
+              <p className="absolute bottom-5 left-5 right-5 text-white font-bold leading-snug">
+                The people you would work with, at our delivery centre.
+              </p>
             </div>
-            <figcaption className="absolute -bottom-5 left-6 card px-4 py-2.5 shadow-lg text-sm font-bold">
+            <figcaption className="absolute bottom-0 -right-2 sm:-right-8 card px-4 py-2.5 shadow-lg text-sm font-bold rotate-[3deg]">
               <span className="gradient-text">Team Hexa</span>
             </figcaption>
           </figure>

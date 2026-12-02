@@ -129,9 +129,8 @@ export const navigation: { label: string; href?: string; items?: NavLink[] }[] =
     label: 'About',
     items: [
       { label: 'About Hexa', href: '/about', description: 'Group story, credentials and controls' },
-      { label: 'LEADERSHIP', href: '/leadership', description: 'Meet the people who lead Hexa' },
+      { label: 'Leadership', href: '/leadership', description: 'Meet the people who lead Hexa' },
       { label: 'Why Nepal', href: '/why-nepal', description: 'Our primary delivery centre in Kathmandu' },
-      { label: 'Careers', href: '/careers', description: 'Open roles and the Hexa Talent Network' },
     ],
   },
   {
@@ -150,6 +149,7 @@ export const navigation: { label: string; href?: string; items?: NavLink[] }[] =
   { label: 'Security', href: '/security' },
   { label: 'Case Studies', href: '/case-studies' },
   { label: 'FAQ', href: '/faq' },
+  { label: 'Careers', href: '/careers' },
 ];
 
 export type CaseStudy = {
@@ -229,14 +229,6 @@ export const caseStudies: CaseStudy[] = [
 ];
 
 export const featuredCaseIds = ['australian-software', 'global-technology', 'malaysia-accounting'];
-
-// Client logos from Uploads/. Written permission confirmed for each (plan, section 4.5).
-export const clientLogos = [
-  { name: 'Kudos', src: '/clients/kudos.png', width: 448, height: 240 },
-  { name: 'Emit Solar', src: '/clients/emit-solar.png', width: 361, height: 183 },
-  { name: 'Seven Sunday Films', src: '/clients/seven-sunday-films.png', width: 436, height: 121 },
-  { name: 'Datacrats', src: '/clients/datacrats.png', width: 402, height: 126 },
-];
 
 // Names, titles, one-liners, portraits and order exactly as in Hexa Company Profile 1.2,
 // page 9. Portraits are cropped from that page, so replace them from the same source.

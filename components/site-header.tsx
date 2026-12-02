@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ChevronDown, Menu, X } from 'lucide-react';
-import { navigation } from '@/lib/site';
+import { TALENT_NETWORK_URL, navigation } from '@/lib/site';
 
 export default function SiteHeader() {
   const pathname = usePathname();
@@ -61,7 +61,7 @@ export default function SiteHeader() {
           <Image src="/logo.png" alt="Hexa" fill sizes="104px" className="object-contain object-left" priority />
         </Link>
 
-        <nav ref={navRef} aria-label="Main" className="hidden lg:flex items-center gap-1">
+        <nav ref={navRef} aria-label="Main" className="hidden lg:flex items-center xl:gap-1">
           {navigation.map((item) =>
             item.items ? (
               <div
@@ -78,7 +78,7 @@ export default function SiteHeader() {
                   aria-expanded={openMenu === item.label}
                   aria-haspopup="true"
                   onClick={() => setOpenMenu(openMenu === item.label ? null : item.label)}
-                  className={`flex items-center gap-1 px-3 py-2 text-[14px] font-semibold rounded-full transition-colors ${
+                  className={`flex items-center gap-1 px-2 xl:px-3 py-2 text-[13px] xl:text-[14px] font-semibold whitespace-nowrap rounded-full transition-colors ${
                     groupActive(item.items) ? 'text-white' : 'text-white/80 hover:text-white'
                   }`}
                 >
@@ -115,7 +115,7 @@ export default function SiteHeader() {
                 key={item.label}
                 href={item.href!}
                 aria-current={isActive(item.href) ? 'page' : undefined}
-                className={`px-3 py-2 text-[14px] font-semibold rounded-full transition-colors ${
+                className={`px-2 xl:px-3 py-2 text-[13px] xl:text-[14px] font-semibold whitespace-nowrap rounded-full transition-colors ${
                   isActive(item.href) ? 'text-white' : 'text-white/80 hover:text-white'
                 }`}
               >
@@ -126,7 +126,16 @@ export default function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link href="/call" className="btn-cta hidden sm:inline-flex items-center px-5 h-10 text-[14px] font-bold">
+          <a
+            href={TALENT_NETWORK_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Join the Hexa Talent Network"
+            className="btn-join hidden sm:inline-flex items-center px-4 xl:px-5 h-10 whitespace-nowrap text-[14px] font-bold"
+          >
+            Join
+          </a>
+          <Link href="/call" className="btn-cta hidden sm:inline-flex items-center px-4 xl:px-5 h-10 whitespace-nowrap text-[14px] font-bold">
             Book a call
           </Link>
           <button
@@ -194,7 +203,10 @@ export default function SiteHeader() {
               )}
             </ul>
           </nav>
-          <div className="container-hexa py-4 border-t border-white/10 shrink-0">
+          <div className="container-hexa py-4 border-t border-white/10 shrink-0 grid grid-cols-2 gap-3">
+            <a href={TALENT_NETWORK_URL} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-dark w-full">
+              Join the talent network
+            </a>
             <Link href="/call" className="btn btn-primary w-full">
               Book a call
             </Link>

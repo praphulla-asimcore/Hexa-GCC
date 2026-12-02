@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Check } from 'lucide-react';
 import {
@@ -6,7 +5,6 @@ import {
   GROUP_MARKET_COUNT,
   RETENTION,
   Tower,
-  clientLogos,
   included,
   products,
 } from '@/lib/site';
@@ -193,27 +191,6 @@ export function CaseCard({ study }: { study: CaseStudy }) {
         Read the case <ArrowRight className="w-4 h-4" aria-hidden />
       </span>
     </Link>
-  );
-}
-
-export function ClientLogos({ title = 'Clients we work with' }: { title?: string }) {
-  return (
-    <div>
-      <p className="text-sm font-bold uppercase tracking-[0.12em] text-muted mb-6">{title}</p>
-      <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        {clientLogos.map((logo) => (
-          <li key={logo.name} className="card h-24 flex items-center justify-center px-6">
-            <Image
-              src={logo.src}
-              alt={logo.name}
-              width={logo.width}
-              height={logo.height}
-              className="max-h-12 w-auto object-contain"
-            />
-          </li>
-        ))}
-      </ul>
-    </div>
   );
 }
 

@@ -17,8 +17,15 @@ export default function JobsEmbed({ limit = 10 }: { limit?: number }) {
     const el = ref.current;
     if (!el) return;
 
+    // The widget prints "company · location · salary" under each title. Client names
+    // are not shown on this site, so the company segment is removed before paint.
     const observer = new MutationObserver(() => {
-      if (el.childElementCount > 0) setCount(el.querySelectorAll('li').length);
+      if (el.childElementCount === 0) return;
+      el.querySelectorAll('li > a > span').forEach((span) => {
+        const parts = (span.textContent ?? '').split(' · ');
+        if (parts.length > 1) span.textContent = parts.slice(1).join(' · ');
+      });
+      setCount(el.querySelectorAll('li').length);
     });
     observer.observe(el, { childList: true });
 

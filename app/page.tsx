@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { ArrowRight, Award, Repeat, ShieldCheck, Building2 } from 'lucide-react';
 import {
   CaseCard,
-  ClientLogos,
   CtaBand,
   PageHero,
   ProductLadder,
@@ -112,10 +111,7 @@ export default function HomePage() {
               <CaseCard key={study.id} study={study} />
             ))}
           </div>
-          <div className="mt-14">
-            <ClientLogos />
-          </div>
-          <Link href="/case-studies" className="mt-8 inline-flex items-center gap-2 font-bold text-hexa-magenta">
+          <Link href="/case-studies" className="mt-10 inline-flex items-center gap-2 font-bold text-hexa-magenta">
             All case studies <ArrowRight className="w-4 h-4" aria-hidden />
           </Link>
         </div>

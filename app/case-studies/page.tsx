@@ -1,6 +1,6 @@
 import { pageMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
-import { ClientLogos, CtaBand, PageHero } from '@/components/blocks';
+import { CtaBand, PageHero } from '@/components/blocks';
 import { caseStudies } from '@/lib/site';
 
 export const metadata: Metadata = pageMetadata('/case-studies', 'Case Studies: Finance and Technology Centres Built and Run | Hexa', 'Anonymised case studies of finance operations, technology delivery centres and workforce platforms built and run by Hexa and the Hexamatics Group.');
@@ -20,12 +20,6 @@ export default function CaseStudiesPage() {
         subline="Anonymised, but specific. Client names and references are shared on request during a call."
         primary={{ label: 'Book a 20-minute call', href: '/call' }}
       />
-
-      <section className="section">
-        <div className="container-hexa">
-          <ClientLogos />
-        </div>
-      </section>
 
       <section className="section bg-hexa-soft">
         <div className="container-hexa space-y-6">

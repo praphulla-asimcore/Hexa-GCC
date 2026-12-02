@@ -215,6 +215,14 @@ body {
   color: #fff;
   border-radius: var(--hexa-radius-pill);
 }
+.navbar .btn-join {
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: var(--hexa-radius-pill);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.navbar .btn-join:hover { border-color: rgba(255, 255, 255, 0.6); background: rgba(255, 255, 255, 0.08); }
 .nav-panel {
   background: rgba(8, 8, 24, 0.82);
   backdrop-filter: blur(16px) saturate(180%);
@@ -330,4 +338,9 @@ body {
 @keyframes chip-float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-8px); }
+}
+
+/* Careers: portrait reel. Reduced motion shows the poster instead of playing. */
+@media (prefers-reduced-motion: reduce) {
+  .reel video { display: none; }
 }
