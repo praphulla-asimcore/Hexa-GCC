@@ -344,3 +344,20 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .reel video { display: none; }
 }
+
+/* Platform (/hexa-intelligence): app tiles and the AI developer run panel */
+.app-hex { clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0% 50%); }
+.run-spinner {
+  width: 14px; height: 14px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #FF6DB8;
+  animation: run-spin 0.9s linear infinite;
+}
+@keyframes run-spin { to { transform: rotate(360deg); } }
+.run-bar { width: 35%; animation: run-progress 2.8s ease-in-out infinite; }
+@keyframes run-progress {
+  0% { width: 12%; }
+  70% { width: 92%; }
+  100% { width: 92%; }
+}

@@ -295,31 +295,81 @@ export const leadership = [
   },
 ];
 
-// Only apps running in live operations today, for clients or across Hexamatics group
-// companies (plan, section 4.4). Add or remove entries here.
-export const liveTools = [
+// Hexa Intelligence app suites, shown on /hexa-intelligence. Only list apps running in
+// live operations today, for clients or across Hexamatics group companies
+// (plan, section 4.4). `icon` is a key into the icon map on that page.
+export type AutomationApp = { name: string; area: string; icon: string; description: string };
+export type AutomationSuite = { id: string; name: string; intro: string; apps: AutomationApp[] };
+
+export const automationSuites: AutomationSuite[] = [
   {
-    name: 'HexaInsights',
-    area: 'Multi-entity reporting',
-    description:
-      'Multi-entity profit and loss, balance sheet, cash flow and receivables ageing, with CFO-level executive summaries. IAS 21 compliant for multi-currency groups.',
+    id: 'finance-automation',
+    name: 'Finance Automation',
+    intro: 'Reporting, compliance, payroll, payables and audit, run with automation so your finance team reviews and decides instead of keying and chasing.',
+    apps: [
+      {
+        name: 'HexaInsights',
+        area: 'Multi-entity reporting',
+        icon: 'insights',
+        description:
+          'Multi-entity profit and loss, balance sheet, cash flow and receivables ageing, with CFO-level executive summaries. IAS 21 compliant for multi-currency groups.',
+      },
+      {
+        name: 'HexaComply',
+        area: 'Compliance tracking',
+        icon: 'comply',
+        description:
+          'Compliance tracking across group entities: deadlines monitored, documents held in one place and audit-ready reporting on what has been filed and what is due.',
+      },
+      {
+        name: 'APEX',
+        area: 'Payroll and consultant payments',
+        icon: 'payroll',
+        description:
+          'Payroll and consultant payment processing that takes the monthly payroll file through validation, approval, accounting, statutory filing and bank payment, with a full audit trail.',
+      },
+      {
+        name: 'HexaFlow-AP',
+        area: 'Accounts payable',
+        icon: 'payables',
+        description:
+          'Purchase request to Zoho purchase order, structured and auditable: a full approval chain, OCR document matching, an immutable audit trail and no manual entry at any step, across multiple entities.',
+      },
+      {
+        name: 'CLIO',
+        area: 'Audit response automation',
+        icon: 'audit',
+        description:
+          'Audit requests answered without the scramble: every auditor request logged, whether it arrives by email, WhatsApp or a call, answered from a catalogue of ranked evidence, signed off by a checker before it goes out, and watched afterwards so any change to delivered or audited figures is flagged.',
+      },
+    ],
   },
   {
-    name: 'HexaComply',
-    area: 'Compliance tracking',
-    description:
-      'Compliance tracking across group entities: deadlines monitored, documents held in one place and audit-ready reporting on what has been filed and what is due.',
-  },
-  {
-    name: 'APEX',
-    area: 'Payroll and consultant payments',
-    description:
-      'Payroll and consultant payment processing that takes the monthly payroll file through validation, approval, accounting, statutory filing and bank payment, with a full audit trail.',
-  },
-  {
-    name: 'HexaFlow-AP',
-    area: 'Accounts payable',
-    description:
-      'Purchase request to Zoho purchase order, structured and auditable: a full approval chain, OCR document matching, an immutable audit trail and no manual entry at any step, across multiple entities.',
+    id: 'operation-automation',
+    name: 'Operation Automation',
+    intro: 'The work around the work: hiring, business development and signatures, each run as a tracked pipeline instead of inboxes and spreadsheets.',
+    apps: [
+      {
+        name: 'HexaHire',
+        area: 'Recruitment',
+        icon: 'hire',
+        description:
+          'Recruitment from open role to hire: a public job board and careers widget, a candidate pipeline, a talent network candidates join once, and weekly recruitment KPIs. It runs the careers page on this site.',
+      },
+      {
+        name: 'HexaOutreach',
+        area: 'Business development outreach',
+        icon: 'outreach',
+        description:
+          'Outreach run as a pipeline: lead lists imported in bulk, a guided work queue for every stage from first invitation to response, and live insight on conversion by market, role and team member.',
+      },
+      {
+        name: 'HexaSign',
+        area: 'Electronic signatures',
+        icon: 'sign',
+        description:
+          'Electronic signatures for contracts and approvals: documents sent to signers in order, signature, date and text fields placed for each signer, and a clear record of who has signed.',
+      },
+    ],
   },
 ];
