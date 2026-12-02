@@ -7,6 +7,11 @@ export const BOOKING_URL = 'https://calendar.app.google/eq4mJvdvNWXjK5du8';
 export const CONTACT_EMAIL = 'praphulla@hexamatics.com';
 export const WHATSAPP_URL = 'https://wa.me/9779851338099';
 
+// Careers: open roles and the talent network are run on HexaHire.
+export const HEXAHIRE_URL = 'https://hexahire.hexamatics.online';
+export const JOBS_URL = `${HEXAHIRE_URL}/jobs`;
+export const TALENT_NETWORK_URL = `${HEXAHIRE_URL}/join`;
+
 export const GROUP_MARKET_COUNT = 10;
 export const RETENTION = '89.2%';
 export const ACCA_REF = '2000003846';
@@ -126,6 +131,7 @@ export const navigation: { label: string; href?: string; items?: NavLink[] }[] =
       { label: 'About Hexa', href: '/about', description: 'Group story, credentials and controls' },
       { label: 'LEADERSHIP', href: '/leadership', description: 'Meet the people who lead Hexa' },
       { label: 'Why Nepal', href: '/why-nepal', description: 'Our primary delivery centre in Kathmandu' },
+      { label: 'Careers', href: '/careers', description: 'Open roles and the Hexa Talent Network' },
     ],
   },
   {

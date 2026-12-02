@@ -239,3 +239,95 @@ body {
 @media (prefers-reduced-transparency: reduce) {
   .navbar, .navbar.is-scrolled, .nav-panel, .nav-sheet { background: var(--hexa-ink); backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
+
+/* Careers: HexaHire jobs widget (/careers). The widget writes inline styles,
+   so overrides need !important. Markup: ul > li > a > strong + span, then p > a. */
+.jobs-embed ul { gap: 12px !important; }
+.jobs-embed li > a {
+  position: relative;
+  padding: 20px 64px 20px 22px !important;
+  border: 1px solid var(--hexa-line) !important;
+  border-radius: var(--hexa-radius-card) !important;
+  background: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.jobs-embed li > a::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 18px; bottom: 18px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--hexa-gradient);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.jobs-embed li > a::after {
+  content: '\2197';
+  position: absolute;
+  right: 20px; top: 50%;
+  width: 32px; height: 32px;
+  margin-top: -16px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 999px;
+  background: var(--hexa-soft);
+  color: var(--hexa-magenta);
+  font-weight: 700;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.jobs-embed li > a:hover {
+  border-color: rgba(233, 30, 140, 0.45) !important;
+  box-shadow: 0 16px 40px rgba(8, 8, 24, 0.08);
+  transform: translateY(-2px);
+}
+.jobs-embed li > a:hover::before { opacity: 1; }
+.jobs-embed li > a:hover::after { background: var(--hexa-gradient); color: #fff; }
+.jobs-embed li > a strong { font-size: 1.05rem !important; line-height: 1.35; margin-bottom: 4px; }
+.jobs-embed li > a span { color: var(--hexa-text-muted); opacity: 1 !important; }
+.jobs-embed ul + p { display: none; } /* "See all jobs" link: the page has its own button */
+.jobs-embed p a { color: var(--hexa-magenta); font-weight: 700; }
+.jobs-embed:empty {
+  min-height: 320px;
+  border-radius: var(--hexa-radius-card);
+  background:
+    linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.8) 50%, transparent 100%) -100% 0 / 50% 100% no-repeat,
+    repeating-linear-gradient(180deg, var(--hexa-soft) 0 72px, transparent 72px 84px);
+  animation: jobs-shimmer 1.4s linear infinite;
+}
+@keyframes jobs-shimmer { to { background-position: 200% 0, 0 0; } }
+
+.live-dot {
+  position: relative;
+  width: 10px; height: 10px;
+  border-radius: 999px;
+  background: #1DB954;
+}
+.live-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: live-ping 1.8s ease-out infinite;
+}
+@keyframes live-ping { to { transform: scale(2.6); opacity: 0; } }
+
+/* Careers: talent network honeycomb */
+.honeycomb {
+  -webkit-mask-image: radial-gradient(circle at center, #000 38%, transparent 72%);
+  mask-image: radial-gradient(circle at center, #000 38%, transparent 72%);
+}
+.hex-cell { fill: rgba(255, 255, 255, 0.03); stroke: rgba(255, 255, 255, 0.16); stroke-width: 1.2; }
+.hex-lit { fill: url(#hexGrad); opacity: 0.18; animation: hex-glow 6.4s ease-in-out infinite; }
+.hex-halo { fill: none; stroke: url(#hexGrad); stroke-width: 1.5; stroke-dasharray: 6 8; opacity: 0.8; }
+@keyframes hex-glow {
+  0%, 100% { opacity: 0.12; }
+  12% { opacity: 0.95; }
+  30% { opacity: 0.12; }
+}
+.skill-chip { border-radius: 999px; animation: chip-float 6s ease-in-out infinite; }
+.skill-chip:nth-of-type(2n) { animation-delay: -3s; }
+.skill-chip:nth-of-type(3n) { animation-duration: 7.5s; }
+@keyframes chip-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
