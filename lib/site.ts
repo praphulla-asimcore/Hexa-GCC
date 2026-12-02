@@ -196,7 +196,7 @@ export const caseStudies: CaseStudy[] = [
     tower: 'Technology',
     market: 'International',
     clientType: 'Cybersecurity company',
-    title: 'Cybersecurity engineering capability stood up within twelve months',
+    title: 'Development team for a cybersecurity company, stood up within twelve months',
     problem: 'The client needed an engineering capability in a new location, quickly, without creating a standalone legal entity.',
     built: 'A development team and a working engineering facility, operated under Hexa’s entity and governance.',
     result: 'Engineering capability live within twelve months, with no standalone legal entity required.',

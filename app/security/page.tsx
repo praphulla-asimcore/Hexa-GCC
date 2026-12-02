@@ -241,7 +241,7 @@ export default function SecurityPage() {
             ? 'A 20-minute call with someone who runs delivery. We’ll show you a protected file being revoked, live.'
             : 'A 20-minute call with someone who runs delivery.'
         }
-        primary={{ label: 'Book a call', href: '/call' }}
+        primary={{ label: 'Book a 20-minute call', href: '/call' }}
         secondary={{ label: 'Request our security brief', href: '/call#proposal' }}
       />
     </>

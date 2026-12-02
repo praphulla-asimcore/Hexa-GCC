@@ -94,19 +94,34 @@ export function SectionHeader({
 }
 
 export function ProofBar() {
-  const facts = [
-    { figure: '2002', label: 'Group operating since' },
-    { figure: String(GROUP_MARKET_COUNT), label: 'Markets with group operations' },
-    { figure: RETENTION, label: 'Team retention, FY26' },
-    { figure: 'ISO', label: '27001 and 9001 certified' },
+  const facts: { figure: string; label: string; href?: string; link?: string }[] = [
+    {
+      figure: 'Kathmandu',
+      label: 'Primary delivery centre: deep accountancy and engineering talent at a lower fully loaded cost',
+      href: '/why-nepal',
+      link: 'Why Nepal',
+    },
+    { figure: '2002', label: 'Hexamatics Group, established 2002. A long-term partner, not a start-up' },
+    {
+      figure: String(GROUP_MARKET_COUNT),
+      label: 'Markets with group operations, behind the clients we serve in Australia, the UK, the US and Asia',
+    },
+    { figure: RETENTION, label: 'Team retention in FY26, so knowledge of your work stays' },
   ];
   return (
     <dl className="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
       {facts.map((f) => (
-        <div key={f.label} className="glass px-5 py-5 sm:px-6 sm:py-6">
+        <div key={f.figure} className="glass px-5 py-5 sm:px-6 sm:py-6 flex flex-col">
           <dt className="sr-only">{f.label}</dt>
-          <dd className="gradient-text text-3xl sm:text-4xl font-bold tracking-tight">{f.figure}</dd>
+          <dd className="gradient-text text-2xl sm:text-[2rem] font-bold tracking-tight leading-tight">{f.figure}</dd>
           <dd className="mt-2 text-sm text-on-dark-muted leading-snug">{f.label}</dd>
+          {f.href && (
+            <dd className="mt-auto pt-3">
+              <Link href={f.href} className="inline-flex items-center gap-1.5 text-sm font-bold text-[#FF6DB8] hover:text-white">
+                {f.link} <ArrowRight className="w-3.5 h-3.5" aria-hidden />
+              </Link>
+            </dd>
+          )}
         </div>
       ))}
     </dl>
@@ -228,7 +243,7 @@ export function CheckList({ items, dark }: { items: string[]; dark?: boolean }) 
 export function CtaBand({
   title = 'Tell us where you are. We will show you where to start.',
   body = 'A 20-minute call with someone who runs delivery, not a sales script.',
-  primary = { label: 'Book a call', href: '/call' },
+  primary = { label: 'Book a 20-minute call', href: '/call' },
   secondary = { label: 'Request a proposal', href: '/call#proposal' },
 }: {
   title?: string;

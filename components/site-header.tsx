@@ -100,7 +100,7 @@ export default function SiteHeader() {
                             isActive(sub.href) ? 'bg-white/10' : ''
                           }`}
                         >
-                          <span className="block text-[14px] font-bold text-white">{sub.label}</span>
+                          <span className="block text-[14px] font-bold text-white">{sub.label}</span>{' '}
                           {sub.description && (
                             <span className="block text-[13px] text-white/70 mt-0.5 leading-snug">{sub.description}</span>
                           )}
@@ -136,7 +136,8 @@ export default function SiteHeader() {
             Join
           </a>
           <Link href="/call" className="btn-cta hidden sm:inline-flex items-center px-4 xl:px-5 h-10 whitespace-nowrap text-[14px] font-bold">
-            Book a call
+            <span className="lg:hidden xl:inline">Book a 20-minute call</span>
+            <span className="hidden lg:inline xl:hidden">Book a call</span>
           </Link>
           <button
             type="button"
@@ -185,7 +186,7 @@ export default function SiteHeader() {
                         {item.items.map((sub) => (
                           <li key={sub.href}>
                             <Link href={sub.href} className="block rounded-xl px-3 py-2.5 hover:bg-white/10">
-                              <span className="block font-semibold text-white">{sub.label}</span>
+                              <span className="block font-semibold text-white">{sub.label}</span>{' '}
                               {sub.description && <span className="block text-sm text-white/70">{sub.description}</span>}
                             </Link>
                           </li>
@@ -208,7 +209,7 @@ export default function SiteHeader() {
               Join the talent network
             </a>
             <Link href="/call" className="btn btn-primary w-full">
-              Book a call
+              Book a 20-minute call
             </Link>
           </div>
         </div>

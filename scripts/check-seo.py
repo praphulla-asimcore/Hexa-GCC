@@ -120,7 +120,14 @@ xml = ET.fromstring(get('/sitemap.xml'))
 locations = [element.text for element in xml.findall('{*}url/{*}loc')]
 check(len(locations) == len(set(locations)), 'Duplicate sitemap URLs')
 check(set(locations) == {SITE + (route if route != '/' else '') for route in routes}, 'Sitemap differs from public route inventory')
-check(not xml.findall('{*}url/{*}lastmod'), 'Unexpected lastmod: verify timestamps before publishing')
+# lastmod must come from git history (npm run lastmod writes lib/lastmod.json), never invented.
+lastmods = json.loads((root / 'lib/lastmod.json').read_text())
+for url in xml.findall('{*}url'):
+    loc, mod = url.find('{*}loc').text, url.find('{*}lastmod')
+    route = loc[len(SITE):] or '/'
+    if mod is not None:
+        check(mod.text[:10] == lastmods.get(route), f'{route}: sitemap lastmod {mod.text} does not match lib/lastmod.json')
+        check(mod.text[:10] <= __import__('datetime').date.today().isoformat(), f'{route}: lastmod in the future')
 check(f'Sitemap: {SITE}/sitemap.xml' in get('/robots.txt'), 'robots.txt missing sitemap reference')
 
 try:

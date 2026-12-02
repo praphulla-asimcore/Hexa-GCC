@@ -13,7 +13,7 @@ import {
 } from '@/components/blocks';
 import { ACCA_REF, RETENTION, caseStudies, featuredCaseIds, towers } from '@/lib/site';
 
-export const metadata: Metadata = pageMetadata('/', 'Finance & Accounting Outsourcing and Technology Teams | Hexa', 'Managed shared services and dedicated capability centres for growing companies in Australia, the UK, the US and Asia. Finance and Technology, from added capacity to a full centre.');
+export const metadata: Metadata = pageMetadata('/', 'AI-Enabled Finance and Technology Capability Centre, Built and Run for You | Hexa', 'Finance and accounting outsourcing, technology teams and dedicated capability centres, run from our Kathmandu delivery centre with Hexa Intelligence automation built in. For growing companies in Australia, the UK, the US and Asia.');
 
 const whyHexa = [
   {
@@ -34,8 +34,8 @@ const whyHexa = [
   },
   {
     icon: Award,
-    title: 'Group backing since 2002',
-    body: `Hexa is part of the Hexamatics Group, operating since 2002. ISO 27001 and ISO 9001 certified, and an ACCA Approved Employer (ref ${ACCA_REF}).`,
+    title: 'Certified, and accountable for it',
+    body: `ISO 27001 for information security and ISO 9001 for quality, both certified. Our delivery centre is an ACCA Approved Employer (ref ${ACCA_REF}).`,
   },
 ];
 
@@ -48,10 +48,10 @@ export default function HomePage() {
         eyebrow="Finance and Technology shared services"
         title={
           <>
-            Finance and technology operations, <span className="gradient-text">built and run for you.</span>
+            An AI-enabled finance and technology capability centre, <span className="gradient-text">built and run for you.</span>
           </>
         }
-        subline="Managed shared services and dedicated capability centres for growing companies in Australia, the UK, the US and Asia."
+        subline="Finance and Technology teams for growing companies in Australia, the UK, the US and Asia, run from our Kathmandu delivery centre with Hexa Intelligence automation built in."
         primary={{ label: 'Book a 20-minute call', href: '/call' }}
         secondary={{ label: 'See our products', href: '#products' }}
         video={{ src: '/hexa-hero.mp4', poster: '/hexa-hero-poster.jpg' }}

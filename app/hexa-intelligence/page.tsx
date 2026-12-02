@@ -15,6 +15,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { CheckList, CtaBand, SectionHeader } from '@/components/blocks';
+import ServiceJsonLd from '@/components/service-json-ld';
 import { AutomationSuite, automationSuites } from '@/lib/site';
 
 export const metadata: Metadata = pageMetadata(
@@ -199,6 +200,14 @@ export default function HexaIntelligencePage() {
           <RunPanel />
         </div>
       </section>
+
+      <ServiceJsonLd
+        name="Hexa Intelligence"
+        description="Finance and operation automation built and run by Hexa's AI developer inside every engagement."
+        path="/hexa-intelligence"
+        serviceType="Business process automation"
+        offers={automationSuites.flatMap((s) => s.apps.map((a) => `${a.name}: ${a.area}`))}
+      />
 
       <section className="section bg-hexa-soft">
         <div className="container-hexa">

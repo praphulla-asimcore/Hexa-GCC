@@ -4,6 +4,7 @@ import { CheckList, CtaBand, IncludedGrid, PageHero, SectionHeader } from '@/com
 import { productContent } from '@/lib/product-content';
 import { ProductSlug, products } from '@/lib/site';
 import SeoBreadcrumbs from '@/components/seo-breadcrumbs';
+import ServiceJsonLd from '@/components/service-json-ld';
 
 export default function ProductPage({ slug }: { slug: ProductSlug }) {
   const product = products.find((p) => p.slug === slug)!;
@@ -23,6 +24,8 @@ export default function ProductPage({ slug }: { slug: ProductSlug }) {
       />
 
       <SeoBreadcrumbs items={[{ name: product.name, path: product.href }]} />
+      <ServiceJsonLd name={product.name} description={product.definition} path={product.href}
+        serviceType={slug === 'centre' ? 'Managed global capability centre' : 'Managed shared services'} offers={['Finance & Accounting', 'Technology']} />
 
       {slug === 'centre' && <section className="section bg-hexa-soft"><div className="container-hexa">
         <SectionHeader eyebrow="Managed GCC" title="Build the capability without starting with your own overseas operation."
@@ -132,7 +135,7 @@ export default function ProductPage({ slug }: { slug: ProductSlug }) {
         title={`Talk to us about ${product.name}.`}
         body="Tell us what you need run. We will come back with a scoped proposal."
         primary={{ label: 'Request a proposal', href: '/call#proposal' }}
-        secondary={{ label: 'Book a call', href: '/call' }}
+        secondary={{ label: 'Book a 20-minute call', href: '/call' }}
       />
     </>
   );

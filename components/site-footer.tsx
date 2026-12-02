@@ -24,7 +24,7 @@ const columns = [
       { label: 'FAQ', href: '/faq' },
       { label: 'Insights', href: '/insights' },
       { label: 'Careers', href: '/careers' },
-      { label: 'Book a call', href: '/call' },
+      { label: 'Book a 20-minute call', href: '/call' },
     ],
   },
   {

@@ -4,6 +4,7 @@ import { CaseCard, CheckList, CtaBand, PageHero, SectionHeader } from '@/compone
 import { serviceContent } from '@/lib/service-content';
 import { caseStudies, finance, products, technology } from '@/lib/site';
 import SeoBreadcrumbs from '@/components/seo-breadcrumbs';
+import ServiceJsonLd from '@/components/service-json-ld';
 
 export default function ServicePage({ slug }: { slug: 'finance' | 'technology' }) {
   const tower = slug === 'finance' ? finance : technology;
@@ -21,6 +22,8 @@ export default function ServicePage({ slug }: { slug: 'finance' | 'technology' }
       />
 
       <SeoBreadcrumbs items={[{ name: tower.name, path: tower.href }]} />
+      <ServiceJsonLd name={`${tower.name} shared services`} description={content.subline} path={tower.href}
+        serviceType={slug === 'finance' ? 'Finance and accounting outsourcing' : 'Technology delivery teams'} offers={tower.areas.map((a) => a.name)} />
 
       {slug === 'finance' && <section className="section bg-hexa-soft">
         <div className="container-hexa">

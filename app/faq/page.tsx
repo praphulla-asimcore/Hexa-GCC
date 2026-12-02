@@ -42,7 +42,7 @@ export default function FaqPage() {
         eyebrow="FAQ"
         title="Questions we get asked. Answered plainly."
         subline="If yours isn’t here, ask us on a 20-minute call."
-        primary={{ label: 'Book a call', href: '/call' }}
+        primary={{ label: 'Book a 20-minute call', href: '/call' }}
       />
 
       <FaqCategoryBar categories={categories.map(({ id, label }) => ({ id, label }))} />
@@ -68,7 +68,7 @@ export default function FaqPage() {
       <CtaBand
         title="Still have a question? Ask someone who runs delivery."
         body=""
-        primary={{ label: 'Book a call', href: '/call' }}
+        primary={{ label: 'Book a 20-minute call', href: '/call' }}
         secondary={null}
       />
     </>

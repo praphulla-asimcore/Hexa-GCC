@@ -68,7 +68,7 @@ const talentNotes: { title: string; body: string; source?: SourceKey }[] = [
   },
   {
     title: 'Computing graduates each year',
-    body: 'The UGC does not split graduate numbers by programme. Computing enrolment of more than 34,700 across four-year degrees means roughly 8,500 students in each year group, alongside 6,833 engineering and 10,477 science and technology graduates in 2023/24.',
+    body: 'The UGC does not split graduate numbers by programme. Computing enrolment of more than 34,700 across four-year degrees means roughly 8,700 students in each year group, alongside 6,833 engineering and 10,477 science and technology graduates in 2023/24.',
     source: 'ugc',
   },
   {
@@ -171,7 +171,7 @@ export default function WhyNepalPage() {
         eyebrow="Why Nepal"
         title="A talent decision, not a cost decision."
         subline="Kathmandu is our primary delivery centre. Here are the numbers behind that choice, the cost against other centres, and the risks, faced directly."
-        primary={{ label: 'Book a call', href: '/call' }}
+        primary={{ label: 'Book a 20-minute call', href: '/call' }}
         secondary={{ label: 'Visit the centre', href: '/call#proposal' }}
       />
 
@@ -223,7 +223,7 @@ export default function WhyNepalPage() {
                   <th scope="col" className="pb-4 font-semibold w-32">Centre</th>
                   <th scope="col" className="pb-4 font-semibold w-36">Annual band</th>
                   <th scope="col" className="pb-4 font-semibold hidden sm:table-cell">
-                    <span className="sr-only">Band on a common scale</span>
+                    Band on a common scale, $0 to $120k
                   </th>
                 </tr>
               </thead>
@@ -351,7 +351,7 @@ export default function WhyNepalPage() {
       <CtaBand
         title="See the centre for yourself."
         body="Visit our delivery centre in Kathmandu, or start with a call."
-        primary={{ label: 'Book a call', href: '/call' }}
+        primary={{ label: 'Book a 20-minute call', href: '/call' }}
         secondary={{ label: 'Plan a visit', href: '/call#proposal' }}
       />
     </>
