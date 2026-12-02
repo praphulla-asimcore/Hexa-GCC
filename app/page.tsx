@@ -11,7 +11,7 @@ import {
   SectionHeader,
   ServiceTiles,
 } from '@/components/blocks';
-import OpsConsole from '@/components/ops-console';
+import HexHive from '@/components/hex-hive';
 import { FlowDiagram } from '@/components/tech';
 import { ACCA_REF, RETENTION, caseStudies, featuredCaseIds, towers } from '@/lib/site';
 
@@ -57,7 +57,7 @@ export default function HomePage() {
         primary={{ label: 'Book a 20-minute call', href: '/call' }}
         secondary={{ label: 'See our products', href: '#products' }}
         video={{ src: '/hexa-hero.mp4', poster: '/hexa-hero-poster.jpg' }}
-        aside={<OpsConsole />}
+        aside={<HexHive />}
       >
         <ProofBar />
       </PageHero>

@@ -4,7 +4,6 @@ import Link from 'next/link';
 import {
   BarChart3,
   Bot,
-  Check,
   FileSearch,
   PenLine,
   Send,
@@ -15,6 +14,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { CheckList, CtaBand, SectionHeader } from '@/components/blocks';
+import OpsConsole from '@/components/ops-console';
 import ServiceJsonLd from '@/components/service-json-ld';
 import { FlowDiagram } from '@/components/tech';
 import { AutomationSuite, automationSuites } from '@/lib/site';
@@ -67,73 +67,6 @@ const automates = [
   'Every step leaves an audit trail you can inspect.',
   'Reporting you would otherwise build by hand arrives ready to read.',
 ];
-
-// Illustrative run shown in the hero panel: what the AI developer does for a client.
-const run = [
-  { label: 'Workflows mapped', state: 'done' },
-  { label: 'Repeat work and error points found', state: 'done' },
-  { label: 'Automation built and tested', state: 'running' },
-  { label: 'Live in your operation', state: 'next' },
-] as const;
-
-function RunPanel() {
-  return (
-    <div className="relative" aria-hidden>
-      <div className="absolute -inset-6 rounded-[32px] opacity-40 blur-3xl" style={{ background: 'var(--hexa-gradient)' }} />
-      <div className="glass relative p-6 sm:p-7 !rounded-[24px]">
-        <div className="flex items-center justify-between gap-4 pb-5 border-b border-white/10">
-          <div className="flex items-center gap-3">
-            <span className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: 'var(--hexa-gradient)' }}>
-              <Bot className="w-5 h-5 text-white" />
-            </span>
-            <div>
-              <p className="font-bold text-white leading-tight">AI developer</p>
-              <p className="font-mono text-[11px] text-white/50">assigned / your-operation</p>
-            </div>
-          </div>
-          <span className="inline-flex items-center gap-2 text-xs font-bold text-white/85">
-            <span className="live-dot !w-2 !h-2" />
-            <span className="font-mono tracking-[0.1em]">WORKING</span>
-          </span>
-        </div>
-        <ol className="mt-5 space-y-3">
-          {run.map((step) => (
-            <li
-              key={step.label}
-              className={`flex items-center gap-3 rounded-xl px-4 py-3 border ${
-                step.state === 'running' ? 'border-white/25 bg-white/[0.08]' : 'border-white/10 bg-white/[0.03]'
-              }`}
-            >
-              <span
-                className={`flex-none w-6 h-6 rounded-full flex items-center justify-center ${
-                  step.state === 'next' ? 'border border-white/25' : ''
-                }`}
-                style={step.state === 'done' ? { background: 'var(--hexa-gradient)' } : undefined}
-              >
-                {step.state === 'done' && <Check className="w-3.5 h-3.5 text-white" />}
-                {step.state === 'running' && <span className="run-spinner" />}
-              </span>
-              <span className={`font-mono text-[12.5px] ${step.state === 'next' ? 'text-white/50' : 'text-white'}`}>{step.label}</span>
-              {step.state === 'running' && (
-                <span className="ml-auto w-16 h-1.5 rounded-full bg-white/10 overflow-hidden">
-                  <span className="run-bar block h-full rounded-full" style={{ background: 'var(--hexa-gradient)' }} />
-                </span>
-              )}
-            </li>
-          ))}
-        </ol>
-        <div className="mt-5 pt-5 border-t border-white/10 grid grid-cols-2 gap-3">
-          {automationSuites.map((s) => (
-            <div key={s.id} className="rounded-xl border border-white/10 px-4 py-3">
-              <p className="gradient-text text-2xl font-bold">{s.apps.length}</p>
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-white/50 leading-snug">{s.name} apps live</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
 
 function SuiteSection({ suite, index, dark }: { suite: AutomationSuite; index: number; dark?: boolean }) {
   return (
@@ -198,7 +131,7 @@ export default function HexaIntelligencePage() {
               </a>
             </div>
           </div>
-          <RunPanel />
+          <OpsConsole />
         </div>
       </section>
 

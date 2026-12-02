@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight, Check } from 'lucide-react';
 import LocalClock from '@/components/local-clock';
-import { CircuitTrace } from '@/components/tech';
+import { HexField, HexHalo } from '@/components/tech';
 import {
   CaseStudy,
   GROUP_MARKET_COUNT,
@@ -51,7 +51,7 @@ export function PageHero({
 }) {
   return (
     <section className="section-dark pt-[136px] pb-20 md:pt-[168px] md:pb-24">
-      {!aside && <CircuitTrace />}
+      {!aside && <HexField />}
       {video && (
         <div className="hero-video" style={{ backgroundImage: `url(${video.poster})` }} aria-hidden>
           <video autoPlay muted loop playsInline preload="metadata" poster={video.poster}>
@@ -279,6 +279,7 @@ export function CtaBand({
     <section className="section-dark section">
       <div className="blob blob-magenta w-[460px] h-[460px] -top-40 left-1/4" aria-hidden />
       <div className="blob blob-purple w-[460px] h-[460px] -bottom-40 right-1/4" aria-hidden />
+      <HexHalo />
       <div className="container-hexa text-center">
         <LocalClock className="mb-6 text-white/55" />
         <h2 className="text-3xl sm:text-[2.5rem] leading-[1.12] font-bold tracking-tight max-w-3xl mx-auto">{title}</h2>

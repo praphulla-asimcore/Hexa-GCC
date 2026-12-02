@@ -66,21 +66,6 @@ body {
     background: var(--hexa-ink);
     color: var(--hexa-text-on-dark);
   }
-  /* Blueprint grid behind every dark band, fading out towards the edges */
-  .section-dark::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
-    background-size: 56px 56px;
-    background-position: -1px -1px;
-    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 25%, transparent 85%);
-    mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 25%, transparent 85%);
-  }
 
   /* Decorative blobs behind hero and section headers */
   .blob {
@@ -398,49 +383,10 @@ body {
   .reel video { display: none; }
 }
 
-/* Platform (/hexa-intelligence): app tiles and the AI developer run panel */
+/* Platform (/hexa-intelligence): hexagon app tiles */
 .app-hex { clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0% 50%); }
-.run-spinner {
-  width: 14px; height: 14px;
-  border-radius: 999px;
-  border: 2px solid rgba(255, 255, 255, 0.25);
-  border-top-color: #FF6DB8;
-  animation: run-spin 0.9s linear infinite;
-}
-@keyframes run-spin { to { transform: rotate(360deg); } }
-.run-bar { width: 35%; animation: run-progress 2.8s ease-in-out infinite; }
-@keyframes run-progress {
-  0% { width: 12%; }
-  70% { width: 92%; }
-  100% { width: 92%; }
-}
 
-/* Light bands: a faint dot grid */
-.bg-hexa-soft {
-  background-image: radial-gradient(rgba(8, 8, 24, 0.075) 1px, transparent 1.3px);
-  background-size: 22px 22px;
-}
 
-/* Hero circuit traces (components/tech.tsx) */
-.circuit {
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
-  opacity: 0.9;
-}
-.trace-base { fill: none; stroke: rgba(255, 255, 255, 0.10); stroke-width: 1.5; }
-.trace-pulse {
-  fill: none;
-  stroke: url(#traceGrad);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-dasharray: 14 86;
-  stroke-dashoffset: 100;
-  animation: trace-run 5.4s linear infinite;
-}
-@keyframes trace-run { to { stroke-dashoffset: 0; } }
-.trace-ring { fill: rgba(8, 8, 24, 0.9); stroke: rgba(255, 109, 184, 0.55); stroke-width: 1.2; }
-.trace-node { fill: #FF6DB8; }
-@media (max-width: 767px) { .circuit { opacity: 0.45; } }
 
 /* Operations console (components/ops-console.tsx) */
 .console { border-radius: 14px; background-color: rgba(10, 10, 30, 0.72); }
@@ -483,3 +429,136 @@ body {
   @keyframes packet-x { from { left: 0; } to { left: 100%; } }
 }
 .flow-line { overflow: visible; }
+
+/* Home hero hive (components/hex-hive.tsx) */
+.hive-stage {
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.45s ease-out;
+}
+.hive-ring-outer {
+  fill: none;
+  stroke: url(#hiveGrad);
+  stroke-width: 1.4;
+  stroke-dasharray: 2 10;
+  stroke-linecap: round;
+  opacity: 0.8;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 90s linear infinite;
+}
+.hive-orbit { fill: none; stroke: rgba(255, 255, 255, 0.10); stroke-width: 1; }
+.hive-spoke { stroke: rgba(255, 255, 255, 0.14); stroke-width: 1.5; stroke-dasharray: 3 4; transition: stroke 0.35s ease; }
+.hive-node { fill: var(--hexa-ink); stroke: rgba(255, 255, 255, 0.3); stroke-width: 1.2; transition: fill 0.35s ease, stroke 0.35s ease; }
+.is-on .hive-spoke { stroke: #FF6DB8; stroke-dasharray: none; }
+.is-on .hive-node { fill: #FF6DB8; stroke: #FF6DB8; }
+.hive-cell {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: hive-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--i) * 90ms + 150ms);
+}
+.hive-cell polygon {
+  fill: rgba(255, 255, 255, 0.045);
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 1.5;
+  transition: fill 0.35s ease, stroke 0.35s ease;
+}
+.hive-cell.is-active { transform: scale(1.07); }
+.hive-cell.is-active polygon {
+  fill: url(#hiveGrad);
+  stroke: #FF9BD0;
+  filter: drop-shadow(0 0 22px rgba(233, 30, 140, 0.6));
+}
+@keyframes hive-in { from { opacity: 0; transform: scale(0.4); } }
+.hive-core { fill: #0D0D26; stroke: url(#hiveGrad); stroke-width: 3; }
+.hive-core-inner { fill: none; stroke: rgba(255, 255, 255, 0.14); stroke-width: 1; stroke-dasharray: 2 5; }
+.hive-core-halo {
+  fill: none;
+  stroke: url(#hiveGrad);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: core-pulse 3.4s ease-out infinite;
+}
+@keyframes core-pulse {
+  0% { opacity: 0.9; transform: scale(0.92); }
+  100% { opacity: 0; transform: scale(1.28); }
+}
+.hive-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10%;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: rgba(255, 255, 255, 0.8);
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+  transition: color 0.35s ease;
+  animation: hive-label-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--i) * 90ms + 250ms);
+}
+.hive-label svg { color: #FF6DB8; transition: color 0.35s ease; }
+.hive-label.is-active, .hive-label.is-active svg { color: #fff; }
+@media (min-width: 640px) { .hive-label { font-size: 12.5px; } }
+@keyframes hive-label-in { from { opacity: 0; transform: translate(-50%, -50%) scale(0.5); } }
+.hive-centre {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.hive-caption { animation: caption-in 0.5s ease-out; }
+@keyframes caption-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Inner-page hero hexagon constellation (components/tech.tsx) */
+.hexfield {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 40%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 40%);
+}
+.hf-link { fill: none; stroke: rgba(255, 255, 255, 0.10); stroke-width: 1.2; }
+.hf-pulse {
+  fill: none;
+  stroke: #FF6DB8;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 10 90;
+  stroke-dashoffset: 100;
+  animation: pulse-run 5.6s linear infinite;
+}
+@keyframes pulse-run { to { stroke-dashoffset: 0; } }
+.hf-node { animation: hf-float 9s ease-in-out infinite; }
+@keyframes hf-float { 50% { transform: translateY(-7px); } }
+.hf-base { fill: var(--hexa-ink); }
+.hf-outline { fill: rgba(255, 255, 255, 0.03); stroke: rgba(255, 255, 255, 0.22); stroke-width: 1.3; }
+.hf-accent { fill: rgba(233, 30, 140, 0.08); stroke: url(#hexFieldGrad); stroke-width: 2; }
+.hf-fill { fill: url(#hexFieldGrad); opacity: 0.85; }
+.hf-inner { fill: none; stroke: rgba(255, 255, 255, 0.45); stroke-width: 1.2; stroke-dasharray: 2 5; }
+.hf-orbit {
+  fill: none;
+  stroke: rgba(255, 109, 184, 0.5);
+  stroke-width: 1.2;
+  stroke-dasharray: 2 8;
+  stroke-linecap: round;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 40s linear infinite;
+}
+@media (max-width: 767px) { .hexfield { opacity: 0.4; } }
+
+/* Call-to-action band halo */
+.hexhalo polygon { fill: none; transform-box: fill-box; transform-origin: center; }
+.halo-a { stroke: rgba(255, 255, 255, 0.07); stroke-width: 1; animation: spin 120s linear infinite; }
+.halo-b { stroke: url(#hexHaloGrad); stroke-width: 1.2; stroke-dasharray: 2 9; stroke-linecap: round; opacity: 0.55; animation: spin 80s linear infinite reverse; }
+.halo-c { stroke: rgba(255, 255, 255, 0.05); stroke-width: 1; transform: rotate(30deg); }

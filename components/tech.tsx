@@ -1,50 +1,79 @@
 import { Cpu, Database, FileCheck2, LockKeyhole, Users, type LucideIcon } from 'lucide-react';
 
-// Circuit traces behind page heroes. Each trace is drawn twice: a faint base line,
-// then a short gradient pulse that travels along it.
-const traces = [
-  'M600 40 H470 V110 H360',
-  'M600 120 H520 V190 H420 V250',
-  'M600 210 H540 V300 H460',
-  'M600 300 H500 V360 H380 V330',
-  'M600 380 H430 V420 H300',
-  'M600 70 H560 V20 H440',
+// Flat-top hexagon points.
+const hex = (cx: number, cy: number, r: number) =>
+  Array.from({ length: 6 }, (_, k) => {
+    const a = (Math.PI / 3) * k;
+    return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`;
+  }).join(' ');
+
+// A constellation of hexagons behind inner-page heroes: linked nodes that drift
+// gently, with pulses travelling along the links.
+type HexNode = { x: number; y: number; r: number; kind: 'outline' | 'accent' | 'fill' };
+const hexNodes: HexNode[] = [
+  { x: 520, y: 82, r: 40, kind: 'accent' },
+  { x: 425, y: 158, r: 18, kind: 'outline' },
+  { x: 548, y: 238, r: 58, kind: 'fill' },
+  { x: 418, y: 300, r: 28, kind: 'accent' },
+  { x: 318, y: 214, r: 13, kind: 'outline' },
+  { x: 556, y: 392, r: 24, kind: 'outline' },
+  { x: 392, y: 404, r: 38, kind: 'outline' },
+  { x: 282, y: 104, r: 9, kind: 'accent' },
+  { x: 446, y: 34, r: 11, kind: 'outline' },
+  { x: 236, y: 330, r: 8, kind: 'outline' },
 ];
-const nodes: [number, number][] = [
-  [360, 110],
-  [420, 250],
-  [460, 300],
-  [380, 330],
-  [300, 420],
-  [440, 20],
+const hexLinks: [number, number][] = [
+  [0, 1], [1, 2], [1, 4], [2, 3], [3, 4], [3, 6], [2, 5], [4, 7], [0, 8], [6, 9], [5, 6],
 ];
 
-export function CircuitTrace() {
+export function HexField() {
   return (
     <svg
       viewBox="0 0 600 440"
       preserveAspectRatio="xMaxYMid slice"
-      className="circuit absolute inset-y-0 right-0 h-full w-[70%] max-w-[760px] -z-[1] pointer-events-none"
+      className="hexfield absolute inset-y-0 right-0 h-full w-[70%] max-w-[760px] -z-[1] pointer-events-none"
       aria-hidden
     >
       <defs>
-        <linearGradient id="traceGrad" x1="0" y1="0" x2="1" y2="0">
+        <linearGradient id="hexFieldGrad" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#E91E8C" />
           <stop offset="100%" stopColor="#7B2FBE" />
         </linearGradient>
       </defs>
-      {traces.map((d) => (
-        <path key={`b${d}`} d={d} className="trace-base" />
-      ))}
-      {traces.map((d, i) => (
-        <path key={`p${d}`} d={d} pathLength={100} className="trace-pulse" style={{ animationDelay: `${i * 0.9}s` }} />
-      ))}
-      {nodes.map(([x, y]) => (
-        <g key={`${x}-${y}`}>
-          <circle cx={x} cy={y} r={7} className="trace-ring" />
-          <circle cx={x} cy={y} r={2.5} className="trace-node" />
+      {hexLinks.map(([a, b]) => {
+        const d = `M${hexNodes[a].x} ${hexNodes[a].y} L${hexNodes[b].x} ${hexNodes[b].y}`;
+        return <path key={`l${a}-${b}`} d={d} className="hf-link" />;
+      })}
+      {hexLinks.map(([a, b], i) => {
+        const d = `M${hexNodes[a].x} ${hexNodes[a].y} L${hexNodes[b].x} ${hexNodes[b].y}`;
+        return <path key={`p${a}-${b}`} d={d} pathLength={100} className="hf-pulse" style={{ animationDelay: `${i * 0.7}s` }} />;
+      })}
+      <polygon points={hex(548, 238, 78)} className="hf-orbit" />
+      {hexNodes.map((n, i) => (
+        <g key={`${n.x}-${n.y}`} className="hf-node" style={{ animationDelay: `${-i * 1.3}s` }}>
+          <polygon points={hex(n.x, n.y, n.r)} className="hf-base" />
+          <polygon points={hex(n.x, n.y, n.r)} className={`hf-${n.kind}`} />
+          {n.kind === 'fill' && <polygon points={hex(n.x, n.y, n.r * 0.62)} className="hf-inner" />}
         </g>
       ))}
+    </svg>
+  );
+}
+
+// Two large hexagon outlines turning slowly in opposite directions, behind the
+// call-to-action band.
+export function HexHalo() {
+  return (
+    <svg viewBox="-320 -320 640 640" className="hexhalo absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[760px] h-[760px] -z-[1] pointer-events-none" aria-hidden>
+      <defs>
+        <linearGradient id="hexHaloGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#E91E8C" />
+          <stop offset="100%" stopColor="#7B2FBE" />
+        </linearGradient>
+      </defs>
+      <polygon points={hex(0, 0, 300)} className="halo-a" />
+      <polygon points={hex(0, 0, 228)} className="halo-b" />
+      <polygon points={hex(0, 0, 160)} className="halo-c" />
     </svg>
   );
 }
