@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { CheckList, CtaBand, SectionHeader } from '@/components/blocks';
 import ServiceJsonLd from '@/components/service-json-ld';
+import { FlowDiagram } from '@/components/tech';
 import { AutomationSuite, automationSuites } from '@/lib/site';
 
 export const metadata: Metadata = pageMetadata(
@@ -87,12 +88,12 @@ function RunPanel() {
             </span>
             <div>
               <p className="font-bold text-white leading-tight">AI developer</p>
-              <p className="text-xs text-on-dark-muted">Assigned to your operation</p>
+              <p className="font-mono text-[11px] text-white/50">assigned / your-operation</p>
             </div>
           </div>
           <span className="inline-flex items-center gap-2 text-xs font-bold text-white/85">
-            <span className="live-dot" />
-            Working
+            <span className="live-dot !w-2 !h-2" />
+            <span className="font-mono tracking-[0.1em]">WORKING</span>
           </span>
         </div>
         <ol className="mt-5 space-y-3">
@@ -112,7 +113,7 @@ function RunPanel() {
                 {step.state === 'done' && <Check className="w-3.5 h-3.5 text-white" />}
                 {step.state === 'running' && <span className="run-spinner" />}
               </span>
-              <span className={`text-sm font-semibold ${step.state === 'next' ? 'text-white/55' : 'text-white'}`}>{step.label}</span>
+              <span className={`font-mono text-[12.5px] ${step.state === 'next' ? 'text-white/50' : 'text-white'}`}>{step.label}</span>
               {step.state === 'running' && (
                 <span className="ml-auto w-16 h-1.5 rounded-full bg-white/10 overflow-hidden">
                   <span className="run-bar block h-full rounded-full" style={{ background: 'var(--hexa-gradient)' }} />
@@ -125,7 +126,7 @@ function RunPanel() {
           {automationSuites.map((s) => (
             <div key={s.id} className="rounded-xl border border-white/10 px-4 py-3">
               <p className="gradient-text text-2xl font-bold">{s.apps.length}</p>
-              <p className="text-xs text-on-dark-muted leading-snug">{s.name} apps live</p>
+              <p className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-white/50 leading-snug">{s.name} apps live</p>
             </div>
           ))}
         </div>
@@ -140,7 +141,7 @@ function SuiteSection({ suite, index, dark }: { suite: AutomationSuite; index: n
       {dark && <div className="blob blob-purple w-[520px] h-[520px] -top-40 -right-40" aria-hidden />}
       <div className="container-hexa">
         <div className="grid gap-6 lg:grid-cols-[auto_1fr] lg:items-end mb-12">
-          <span className="gradient-text text-6xl sm:text-7xl font-bold tracking-tight leading-none">0{index + 1}</span>
+          <span className="gradient-text font-mono text-6xl sm:text-7xl font-bold tracking-tight leading-none">0{index + 1}</span>
           <div className="max-w-2xl">
             <p className="eyebrow mb-3">Suite {index + 1} of {automationSuites.length}</p>
             <h2 className="text-3xl sm:text-[2.5rem] leading-[1.12] font-bold tracking-tight">{suite.name}</h2>
@@ -249,6 +250,10 @@ export default function HexaIntelligencePage() {
           <div className="lg:pt-10">
             <CheckList items={automates} />
           </div>
+        </div>
+        <div className="container-hexa mt-16">
+          <p className="eyebrow mb-8">The pipeline</p>
+          <FlowDiagram />
         </div>
       </section>
 

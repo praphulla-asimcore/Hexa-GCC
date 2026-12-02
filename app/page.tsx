@@ -11,6 +11,8 @@ import {
   SectionHeader,
   ServiceTiles,
 } from '@/components/blocks';
+import OpsConsole from '@/components/ops-console';
+import { FlowDiagram } from '@/components/tech';
 import { ACCA_REF, RETENTION, caseStudies, featuredCaseIds, towers } from '@/lib/site';
 
 export const metadata: Metadata = pageMetadata('/', 'AI-Enabled Finance and Technology Capability Centre, Built and Run for You | Hexa', 'Finance and accounting outsourcing, technology teams and dedicated capability centres, run from our Kathmandu delivery centre with Hexa Intelligence automation built in. For growing companies in Australia, the UK, the US and Asia.');
@@ -55,6 +57,7 @@ export default function HomePage() {
         primary={{ label: 'Book a 20-minute call', href: '/call' }}
         secondary={{ label: 'See our products', href: '#products' }}
         video={{ src: '/hexa-hero.mp4', poster: '/hexa-hero-poster.jpg' }}
+        aside={<OpsConsole />}
       >
         <ProofBar />
       </PageHero>
@@ -87,19 +90,24 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-hexa-soft">
-        <div className="container-hexa py-14 md:py-16 grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
-          <div className="max-w-2xl">
-            <p className="eyebrow mb-3">Platform</p>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Hexa Intelligence: in-house apps, built for your operation.</h2>
-            <p className="mt-3 text-muted text-lg leading-relaxed">
-              From month 3 of an engagement, our own engineers build apps to your needs: automation, checks and reporting
-              that make your operation faster, more controlled and easier to run.
-            </p>
+      <section className="section bg-hexa-soft">
+        <div className="container-hexa">
+          <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-end mb-12">
+            <div className="max-w-2xl">
+              <p className="eyebrow mb-4">Platform · Hexa Intelligence</p>
+              <h2 className="text-3xl sm:text-[2.5rem] leading-[1.12] font-bold tracking-tight">
+                How work runs through an engagement.
+              </h2>
+              <p className="mt-5 text-muted text-lg leading-relaxed">
+                From month 3, our own engineers build apps to your needs: automation, checks and reporting that run inside
+                your systems, under your controls, with our team reviewing what the checks hold back.
+              </p>
+            </div>
+            <Link href="/hexa-intelligence" className="btn btn-ghost-light self-start md:self-end">
+              See the apps <ArrowRight className="w-4 h-4" aria-hidden />
+            </Link>
           </div>
-          <Link href="/hexa-intelligence" className="btn btn-ghost-light self-start md:self-center">
-            See the apps <ArrowRight className="w-4 h-4" aria-hidden />
-          </Link>
+          <FlowDiagram />
         </div>
       </section>
 

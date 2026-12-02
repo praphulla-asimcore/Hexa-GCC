@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Calendar, Mail, MessageCircle } from 'lucide-react';
+import LocalClock from '@/components/local-clock';
 import { ACCA_REF, BOOKING_URL, CONTACT_EMAIL, WHATSAPP_URL, products, towers } from '@/lib/site';
 
 const columns = [
@@ -85,7 +86,7 @@ export default function SiteFooter() {
 
           {columns.map((col) => (
             <div key={col.title}>
-              <h2 className="text-sm font-bold uppercase tracking-[0.12em] text-white/60 mb-5">{col.title}</h2>
+              <h2 className="font-mono text-[11.5px] font-bold uppercase tracking-[0.14em] text-white/50 mb-5">{col.title}</h2>
               <ul className="space-y-3">
                 {col.links.map((link) => (
                   <li key={link.href}>
@@ -100,9 +101,12 @@ export default function SiteFooter() {
         </div>
 
         <div className="mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row gap-4 md:items-center md:justify-between text-sm text-white/60">
-          <p>
-            ISO 27001 and ISO 9001 certified · ACCA Approved Employer (ref {ACCA_REF})
-          </p>
+          <div className="flex flex-col gap-3">
+            <LocalClock />
+            <p className="font-mono text-[11.5px] uppercase tracking-[0.1em]">
+              ISO 27001 <span className="opacity-40">/</span> ISO 9001 <span className="opacity-40">/</span> ACCA Approved Employer (ref {ACCA_REF})
+            </p>
+          </div>
           <p>© {new Date().getFullYear()} Hexa. Part of the Hexamatics Group, established 2002.</p>
         </div>
       </div>

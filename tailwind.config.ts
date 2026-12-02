@@ -21,6 +21,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: ['Arial', '"Liberation Sans"', 'Helvetica', 'sans-serif'],
+        mono: ['ui-monospace', '"SF Mono"', 'SFMono-Regular', 'Menlo', 'Consolas', '"Liberation Mono"', 'monospace'],
       },
       colors: {
         hexa: {

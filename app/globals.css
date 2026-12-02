@@ -16,6 +16,7 @@
   --hexa-radius-card: 16px;
   --hexa-radius-pill: 999px;
   --hexa-font: Arial, "Liberation Sans", Helvetica, sans-serif;
+  --hexa-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --hexa-line: rgba(8, 8, 24, 0.10);
   --hexa-soft: #F6F5FA;
 }
@@ -65,6 +66,21 @@ body {
     background: var(--hexa-ink);
     color: var(--hexa-text-on-dark);
   }
+  /* Blueprint grid behind every dark band, fading out towards the edges */
+  .section-dark::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+    background-size: 56px 56px;
+    background-position: -1px -1px;
+    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 25%, transparent 85%);
+    mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 25%, transparent 85%);
+  }
 
   /* Decorative blobs behind hero and section headers */
   .blob {
@@ -103,11 +119,24 @@ body {
 
   /* Type */
   .eyebrow {
-    font-size: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7em;
+    font-family: var(--hexa-mono);
+    font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--hexa-magenta);
+  }
+  /* Hexagon marker before every eyebrow label */
+  .eyebrow::before {
+    content: '';
+    flex: none;
+    width: 0.8em;
+    height: 0.8em;
+    background: var(--hexa-gradient);
+    clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0% 50%);
   }
   .section-dark .eyebrow { color: #FF6DB8; }
   .gradient-text {
@@ -155,10 +184,34 @@ body {
 
   /* Cards */
   .card {
-    background: #fff;
+    background-color: #fff;
     border: 1px solid var(--hexa-line);
     border-radius: var(--hexa-radius-card);
   }
+
+  /* HUD corner ticks inside every card and glass panel, drawn as background
+     layers so no pseudo-elements are used. They brighten on hover. */
+  .card, .glass {
+    --tick: rgba(233, 30, 140, 0.32);
+    --tick-len: 10px;
+    --tick-in: 8px;
+    background-image:
+      linear-gradient(var(--tick), var(--tick)), linear-gradient(var(--tick), var(--tick)),
+      linear-gradient(var(--tick), var(--tick)), linear-gradient(var(--tick), var(--tick)),
+      linear-gradient(var(--tick), var(--tick)), linear-gradient(var(--tick), var(--tick)),
+      linear-gradient(var(--tick), var(--tick)), linear-gradient(var(--tick), var(--tick));
+    background-repeat: no-repeat;
+    background-size:
+      var(--tick-len) 1.5px, 1.5px var(--tick-len), var(--tick-len) 1.5px, 1.5px var(--tick-len),
+      var(--tick-len) 1.5px, 1.5px var(--tick-len), var(--tick-len) 1.5px, 1.5px var(--tick-len);
+    background-position:
+      var(--tick-in) var(--tick-in), var(--tick-in) var(--tick-in),
+      calc(100% - var(--tick-in)) var(--tick-in), calc(100% - var(--tick-in)) var(--tick-in),
+      var(--tick-in) calc(100% - var(--tick-in)), var(--tick-in) calc(100% - var(--tick-in)),
+      calc(100% - var(--tick-in)) calc(100% - var(--tick-in)), calc(100% - var(--tick-in)) calc(100% - var(--tick-in));
+  }
+  .glass { --tick: rgba(255, 255, 255, 0.26); }
+  .card-link:hover, a.glass:hover { --tick: #E91E8C; }
   .card-link { transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease; }
   .card-link:hover {
     border-color: rgba(233, 30, 140, 0.45);
@@ -168,7 +221,7 @@ body {
 
   /* Glass: dark bands only (proof bar, product ladder, dropdowns) */
   .glass {
-    background: rgba(255, 255, 255, 0.06);
+    background-color: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: var(--hexa-radius-card);
     backdrop-filter: blur(16px) saturate(160%);
@@ -242,7 +295,7 @@ body {
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .navbar, .navbar.is-scrolled { background: rgba(8, 8, 24, 0.95); }
   .nav-panel, .nav-sheet { background: rgba(8, 8, 24, 0.97); }
-  .glass { background: rgba(255, 255, 255, 0.08); }
+  .glass { background-color: rgba(255, 255, 255, 0.08); }
 }
 @media (prefers-reduced-transparency: reduce) {
   .navbar, .navbar.is-scrolled, .nav-panel, .nav-sheet { background: var(--hexa-ink); backdrop-filter: none; -webkit-backdrop-filter: none; }
@@ -332,7 +385,7 @@ body {
   12% { opacity: 0.95; }
   30% { opacity: 0.12; }
 }
-.skill-chip { border-radius: 999px; animation: chip-float 6s ease-in-out infinite; }
+.skill-chip { border-radius: 999px; background-image: none; animation: chip-float 6s ease-in-out infinite; }
 .skill-chip:nth-of-type(2n) { animation-delay: -3s; }
 .skill-chip:nth-of-type(3n) { animation-duration: 7.5s; }
 @keyframes chip-float {
@@ -361,3 +414,72 @@ body {
   70% { width: 92%; }
   100% { width: 92%; }
 }
+
+/* Light bands: a faint dot grid */
+.bg-hexa-soft {
+  background-image: radial-gradient(rgba(8, 8, 24, 0.075) 1px, transparent 1.3px);
+  background-size: 22px 22px;
+}
+
+/* Hero circuit traces (components/tech.tsx) */
+.circuit {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
+  opacity: 0.9;
+}
+.trace-base { fill: none; stroke: rgba(255, 255, 255, 0.10); stroke-width: 1.5; }
+.trace-pulse {
+  fill: none;
+  stroke: url(#traceGrad);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 14 86;
+  stroke-dashoffset: 100;
+  animation: trace-run 5.4s linear infinite;
+}
+@keyframes trace-run { to { stroke-dashoffset: 0; } }
+.trace-ring { fill: rgba(8, 8, 24, 0.9); stroke: rgba(255, 109, 184, 0.55); stroke-width: 1.2; }
+.trace-node { fill: #FF6DB8; }
+@media (max-width: 767px) { .circuit { opacity: 0.45; } }
+
+/* Operations console (components/ops-console.tsx) */
+.console { border-radius: 14px; background-color: rgba(10, 10, 30, 0.72); }
+.console-caret {
+  display: inline-block;
+  width: 7px; height: 13px;
+  vertical-align: -2px;
+  background: #FF6DB8;
+  animation: caret-blink 1s steps(1) infinite;
+}
+@keyframes caret-blink { 50% { opacity: 0; } }
+.console-line-new { animation: line-in 0.45s ease-out; }
+@keyframes line-in {
+  from { opacity: 0; transform: translateY(6px); background: rgba(233, 30, 140, 0.18); }
+  to { opacity: 1; transform: none; background: transparent; }
+}
+
+/* Pipeline diagram (components/tech.tsx). Vertical rail on small screens,
+   horizontal on large; packets travel along it. */
+.flow-line {
+  position: absolute;
+  left: 23px; top: 28px; bottom: 28px;
+  width: 2px;
+  background: linear-gradient(180deg, #E91E8C, #7B2FBE);
+  opacity: 0.55;
+}
+.flow-packet {
+  position: absolute;
+  left: -3px; top: 0;
+  width: 8px; height: 8px;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 0 0 2px #E91E8C, 0 0 14px 2px rgba(233, 30, 140, 0.7);
+  animation: packet-y 4.8s linear infinite;
+}
+@keyframes packet-y { from { top: 0; } to { top: 100%; } }
+@media (min-width: 1024px) {
+  .flow-line { left: 10%; right: 10%; top: 23px; bottom: auto; width: auto; height: 2px; background: var(--hexa-gradient); }
+  .flow-packet { top: -3px; left: 0; animation-name: packet-x; }
+  @keyframes packet-x { from { left: 0; } to { left: 100%; } }
+}
+.flow-line { overflow: visible; }

@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight, Check } from 'lucide-react';
+import LocalClock from '@/components/local-clock';
+import { CircuitTrace } from '@/components/tech';
 import {
   CaseStudy,
   GROUP_MARKET_COUNT,
@@ -34,6 +36,7 @@ export function PageHero({
   primary,
   secondary,
   video,
+  aside,
   children,
 }: {
   eyebrow?: string;
@@ -42,10 +45,13 @@ export function PageHero({
   primary?: Cta;
   secondary?: Cta;
   video?: { src: string; poster: string };
+  /** A panel shown beside the heading on large screens, such as the operations console. */
+  aside?: React.ReactNode;
   children?: React.ReactNode;
 }) {
   return (
     <section className="section-dark pt-[136px] pb-20 md:pt-[168px] md:pb-24">
+      {!aside && <CircuitTrace />}
       {video && (
         <div className="hero-video" style={{ backgroundImage: `url(${video.poster})` }} aria-hidden>
           <video autoPlay muted loop playsInline preload="metadata" poster={video.poster}>
@@ -56,9 +62,16 @@ export function PageHero({
       <div className="blob blob-magenta w-[520px] h-[520px] -top-40 -left-40" aria-hidden />
       <div className="blob blob-purple w-[560px] h-[560px] -top-24 -right-48" aria-hidden />
       <div className="container-hexa">
+        <div className={aside ? 'grid gap-14 lg:grid-cols-[1.08fr_1fr] lg:items-center' : ''}>
         <div className="max-w-3xl">
           {eyebrow && <p className="eyebrow mb-5">{eyebrow}</p>}
-          <h1 className="text-[2.4rem] leading-[1.08] sm:text-5xl lg:text-[3.6rem] font-bold tracking-tight">{title}</h1>
+          <h1
+            className={`text-[2.4rem] leading-[1.08] sm:text-5xl font-bold tracking-tight ${
+              aside ? 'lg:text-[3.2rem]' : 'lg:text-[3.6rem]'
+            }`}
+          >
+            {title}
+          </h1>
           {subline && <p className="mt-6 text-lg sm:text-xl text-on-dark-muted leading-relaxed max-w-2xl">{subline}</p>}
           {(primary || secondary) && (
             <div className="mt-9 flex flex-col sm:flex-row gap-3">
@@ -66,6 +79,8 @@ export function PageHero({
               {secondary && <CtaLink cta={secondary} variant="ghost-dark" />}
             </div>
           )}
+        </div>
+        {aside}
         </div>
         {children}
       </div>
@@ -94,25 +109,31 @@ export function SectionHeader({
 }
 
 export function ProofBar() {
-  const facts: { figure: string; label: string; href?: string; link?: string }[] = [
+  const facts: { kicker: string; figure: string; label: string; href?: string; link?: string }[] = [
     {
+      kicker: 'Delivery',
       figure: 'Kathmandu',
       label: 'Primary delivery centre: deep accountancy and engineering talent at a lower fully loaded cost',
       href: '/why-nepal',
       link: 'Why Nepal',
     },
-    { figure: '2002', label: 'Hexamatics Group, established 2002. A long-term partner, not a start-up' },
+    { kicker: 'Established', figure: '2002', label: 'Hexamatics Group, established 2002. A long-term partner, not a start-up' },
     {
+      kicker: 'Group markets',
       figure: String(GROUP_MARKET_COUNT),
       label: 'Markets with group operations, behind the clients we serve in Australia, the UK, the US and Asia',
     },
-    { figure: RETENTION, label: 'Team retention in FY26, so knowledge of your work stays' },
+    { kicker: 'Retention', figure: RETENTION, label: 'Team retention in FY26, so knowledge of your work stays' },
   ];
   return (
     <dl className="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-      {facts.map((f) => (
+      {facts.map((f, i) => (
         <div key={f.figure} className="glass px-5 py-5 sm:px-6 sm:py-6 flex flex-col">
           <dt className="sr-only">{f.label}</dt>
+          <dd className="mb-3 flex items-center justify-between font-mono text-[10.5px] uppercase tracking-[0.12em] text-white/45" aria-hidden>
+            <span>{f.kicker}</span>
+            <span>{String(i + 1).padStart(2, '0')}</span>
+          </dd>
           <dd className="gradient-text text-2xl sm:text-[2rem] font-bold tracking-tight leading-tight">{f.figure}</dd>
           <dd className="mt-2 text-sm text-on-dark-muted leading-snug">{f.label}</dd>
           {f.href && (
@@ -144,8 +165,11 @@ export function ProductLadder({ id, heading = 'Start where you are.' }: { id?: s
             {products.map((p, i) => (
               <li key={p.slug}>
                 <Link href={p.href} className="glass block h-full p-7 transition-colors hover:border-white/30">
-                  <span className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-hexa-ink border border-white/20 text-sm font-bold mb-6 relative">
-                    <span className="gradient-text">0{i + 1}</span>
+                  <span
+                    className="app-hex inline-flex items-center justify-center w-12 h-12 font-mono text-sm font-bold mb-6 relative text-white"
+                    style={{ background: 'var(--hexa-gradient)' }}
+                  >
+                    0{i + 1}
                   </span>
                   <h3 className="text-2xl font-bold">{p.name}</h3>
                   <p className="mt-3 text-on-dark-muted leading-relaxed">{p.definition}</p>
@@ -256,6 +280,7 @@ export function CtaBand({
       <div className="blob blob-magenta w-[460px] h-[460px] -top-40 left-1/4" aria-hidden />
       <div className="blob blob-purple w-[460px] h-[460px] -bottom-40 right-1/4" aria-hidden />
       <div className="container-hexa text-center">
+        <LocalClock className="mb-6 text-white/55" />
         <h2 className="text-3xl sm:text-[2.5rem] leading-[1.12] font-bold tracking-tight max-w-3xl mx-auto">{title}</h2>
         {body && <p className="mt-5 text-lg text-on-dark-muted max-w-xl mx-auto">{body}</p>}
         <div className="mt-9 flex flex-col sm:flex-row gap-3 justify-center">
