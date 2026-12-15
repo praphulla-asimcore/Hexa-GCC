@@ -12,6 +12,7 @@ import {
   ServiceTiles,
 } from '@/components/blocks';
 import HexHive from '@/components/hex-hive';
+import MarketsMap from '@/components/markets-map';
 import { FlowDiagram } from '@/components/tech';
 import { ACCA_REF, RETENTION, caseStudies, featuredCaseIds, towers } from '@/lib/site';
 
@@ -87,6 +88,17 @@ export default function HomePage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section id="markets" className="section scroll-mt-24">
+        <div className="container-hexa">
+          <SectionHeader
+            eyebrow="Where we operate"
+            title="One group across 9 markets, headquartered in Malaysia."
+            intro="Local presence where you operate, and one delivery standard from our Kathmandu delivery centre. Point at a market to see its role."
+          />
+          <MarketsMap />
         </div>
       </section>
 

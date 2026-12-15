@@ -122,6 +122,8 @@ export function ProofBar() {
       kicker: 'Group markets',
       figure: String(GROUP_MARKET_COUNT),
       label: 'Markets with group operations, behind the clients we serve in Australia, the UK, the US and Asia',
+      href: '#markets',
+      link: 'See the map',
     },
     { kicker: 'Retention', figure: RETENTION, label: 'Team retention in FY26, so knowledge of your work stays' },
   ];
