@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Calendar, Mail, MessageCircle } from 'lucide-react';
 import LocalClock from '@/components/local-clock';
-import { ACCA_REF, BOOKING_URL, CONTACT_EMAIL, WHATSAPP_URL, products, towers } from '@/lib/site';
+import { ACCA_REF, BOOKING_URL, CONTACT_EMAIL, WHATSAPP_URL, marketPages, products, towers } from '@/lib/site';
 
 const columns = [
   { title: 'Products', links: products.map((p) => ({ label: p.name, href: p.href })) },
@@ -10,7 +10,7 @@ const columns = [
     title: 'Services',
     links: [
       ...towers.map((t) => ({ label: t.name, href: t.href })),
-      { label: 'Accounting for Australian firms', href: '/accounting-outsourcing-australia' },
+      ...marketPages.map(({ label, href }) => ({ label, href })),
       { label: 'Offshore accounting teams', href: '/offshore-accounting-teams' },
       { label: 'Hexa Intelligence', href: '/hexa-intelligence' },
     ],

@@ -4,7 +4,9 @@ import LocalClock from '@/components/local-clock';
 import { HexField, HexHalo } from '@/components/tech';
 import {
   CaseStudy,
+  GO_LIVE,
   GROUP_MARKET_COUNT,
+  READY_BENCH,
   RETENTION,
   Tower,
   included,
@@ -111,17 +113,17 @@ export function SectionHeader({
 export function ProofBar() {
   const facts: { kicker: string; figure: string; label: string; href?: string; link?: string }[] = [
     {
-      kicker: 'Delivery',
-      figure: 'Kathmandu',
-      label: 'Primary delivery centre: deep accountancy and engineering talent at a lower fully loaded cost',
+      kicker: 'Ready to deploy',
+      figure: READY_BENCH,
+      label: 'Accredited professionals (ICAN, ACCA, ICAEW) at our Kathmandu centre, ready to join your team',
       href: '/why-nepal',
       link: 'Why Nepal',
     },
-    { kicker: 'Established', figure: '2002', label: 'Hexamatics Group, established 2002. A long-term partner, not a start-up' },
+    { kicker: 'Time to live', figure: GO_LIVE, label: 'From scoping call to your first professional working in your systems' },
     {
-      kicker: 'Group markets',
-      figure: String(GROUP_MARKET_COUNT),
-      label: 'Markets with group operations, behind the clients we serve in Australia, the UK, the US and Asia',
+      kicker: 'Since 2002',
+      figure: `${GROUP_MARKET_COUNT} markets`,
+      label: 'Hexamatics Group operations, behind the clients we serve in Malaysia, Singapore, Australia, the UK, the US and Asia',
     },
     { kicker: 'Retention', figure: RETENTION, label: 'Team retention in FY26, so knowledge of your work stays' },
   ];

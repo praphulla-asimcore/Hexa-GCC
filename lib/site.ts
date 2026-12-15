@@ -15,6 +15,18 @@ export const TALENT_NETWORK_URL = `${HEXAHIRE_URL}/join`;
 export const GROUP_MARKET_COUNT = 10;
 export const RETENTION = '89.2%';
 export const ACCA_REF = '2000003846';
+// Accredited professionals (ICAN, ACCA, ICAEW) on the bench in Kathmandu, ready to deploy.
+export const READY_BENCH = '150+';
+// From scoping call to the first professional working in your systems.
+export const GO_LIVE = '7 to 10 days';
+export const TARGET_MARKETS = 'Malaysia, Singapore, Australia, the UK, the US and across Asia';
+
+// Market landing pages, linked from navigation, the footer and each other.
+export const marketPages = [
+  { label: 'Accounting for Malaysian businesses', href: '/accounting-outsourcing-malaysia', market: 'Malaysia', description: 'Dedicated teams, RM pricing, live in 10 days' },
+  { label: 'Accounting for Singapore businesses', href: '/accounting-outsourcing-singapore', market: 'Singapore', description: 'Close, GST, payroll and audit preparation' },
+  { label: 'Accounting for Australian firms', href: '/accounting-outsourcing-australia', market: 'Australia', description: 'Preparation support and review responsibilities' },
+];
 
 // Set to true once persistent file encryption is confirmed as running on Hexa's own
 // file handling. While false, /security and /faq describe it as available on request
@@ -118,7 +130,7 @@ export const towers = [finance, technology];
 export const included = [
   { name: 'Secure workspace', description: 'A controlled delivery centre with dual-network failover and backup power.' },
   { name: 'ISO 27001 controls', description: 'Information security controls certified to ISO 27001, applied to every engagement.' },
-  { name: 'Hexa Intelligence apps', description: 'In-house apps built by our engineers around your process, from month 3.' },
+  { name: 'Engineered delivery', description: 'Desk procedures for your process, and an automation review with our AI engineers in month 3.' },
   { name: 'Quality review', description: 'Work is reviewed inside Hexa before it reaches you.' },
   { name: 'Replacement guarantee', description: 'If someone leaves, we replace them and run the handover.' },
   { name: 'Monthly governance report', description: 'Output, quality, risks and continuity, reported every month.' },
@@ -141,7 +153,7 @@ export const navigation: { label: string; href?: string; items?: NavLink[] }[] =
     label: 'Services',
     items: [
       ...towers.map((t) => ({ label: t.name, href: t.href, description: t.navLine })),
-      { label: 'Accounting for Australian firms', href: '/accounting-outsourcing-australia', description: 'Preparation support and review responsibilities' },
+      ...marketPages.map(({ label, href, description }) => ({ label, href, description })),
       { label: 'Offshore accounting teams', href: '/offshore-accounting-teams', description: 'Dedicated capacity within your finance process' },
     ],
   },

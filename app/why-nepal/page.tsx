@@ -45,7 +45,11 @@ const sources = {
     label: 'The Kathmandu Post, “Nepal ends India’s internet monopoly with Chinese link”, 13 January 2018',
     href: 'https://kathmandupost.com/money/2018/01/13/nepal-ends-indias-internet-monopoly-with-chinese-link',
   },
-} as const;
+  ifrs: { label: 'IFRS Foundation, jurisdiction profile: Nepal (NFRS 2024)' },
+  ifac: { label: 'IFAC member profile: The Institute of Chartered Accountants of Nepal (2026)' },
+  caw: { label: 'Chartered Accountants Worldwide, media release, 29 January 2026' },
+  icai: { label: 'ICAI, ICAI and ICA Nepal mutual recognition agreement extension, 29 September 2026' },
+} as const satisfies Record<string, { label: string; href?: string }>;
 
 type SourceKey = keyof typeof sources;
 const sourceOrder = Object.keys(sources) as SourceKey[];
@@ -77,8 +81,31 @@ const talentNotes: { title: string; body: string; source?: SourceKey }[] = [
   },
 ];
 
+const standards: { title: string; body: string; sources?: SourceKey[] }[] = [
+  {
+    title: 'Same reporting standards',
+    body: 'Nepal’s NFRS 2024 is converged with the 2024 IFRS Accounting Standards, the same base as Malaysia’s MFRS, Singapore’s SFRS(I) and Australian standards.',
+    sources: ['ifrs'],
+  },
+  {
+    title: 'A globally recognised qualification',
+    body: 'The Nepali CA syllabus is developed with ICAEW. ICAN joined Chartered Accountants Worldwide in 2026, and its mutual recognition with ICAI was renewed in September 2026.',
+    sources: ['ifac', 'caw', 'icai'],
+  },
+  {
+    title: 'Modern auditing standards',
+    body: 'Nepal Standards on Auditing 2024 became mandatory from July 2025, with quality management standards following.',
+    sources: ['ifac'],
+  },
+  {
+    title: 'Ready for your market',
+    body: 'Hexa trains every professional in the taxation of the market they serve, Malaysian taxation included from ten years of running our own Malaysian entities, and requires English proficiency for every client team.',
+  },
+];
+
 const overlap = [
-  { market: 'Asia', fit: 'Strong overlap across the full working day.' },
+  { market: 'Malaysia and Singapore', fit: 'Kathmandu is 2 hours 15 minutes behind, so the team shares most of your working day.' },
+  { market: 'Wider Asia', fit: 'Strong overlap across the full working day.' },
   { market: 'Australia', fit: 'Strong overlap, with Kathmandu mornings meeting the Australian afternoon.' },
   { market: 'United Kingdom', fit: 'Morning overlap with the UK, so handover happens at the start of your day.' },
   { market: 'United States', fit: 'A defined handover model: work is briefed at your day’s end and returned by your next morning.' },
@@ -211,6 +238,28 @@ export default function WhyNepalPage() {
       <section className="section bg-hexa-soft">
         <div className="container-hexa">
           <SectionHeader
+            eyebrow="Your accounting language"
+            title="Nepali accountants train and report to your standards."
+            intro="Your team already speaks your accounting language before it learns your process."
+          />
+          <ol className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+            {standards.map((item, i) => (
+              <li key={item.title} className="card p-7">
+                <span className="gradient-text font-bold">0{i + 1}</span>
+                <h3 className="text-lg font-bold mt-3">{item.title}</h3>
+                <p className="mt-3 text-muted leading-relaxed">
+                  {item.body}
+                  {item.sources && <SourceRefs keys={item.sources} />}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container-hexa">
+          <SectionHeader
             eyebrow="Cost"
             title="Fully loaded cost per finance FTE, by centre."
             intro="Indicative annual cost in US dollars for a mid-level finance professional with three to six years’ experience. Fully loaded means salary and bonus, statutory employer contributions, benefits, workspace, IT and supervision. Provider margin is excluded."
@@ -259,7 +308,7 @@ export default function WhyNepalPage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section bg-hexa-soft">
         <div className="container-hexa">
           <SectionHeader
             eyebrow="Risk, faced directly"
@@ -339,9 +388,13 @@ export default function WhyNepalPage() {
             {sourceOrder.map((key, i) => (
               <li key={key} id={`source-${i + 1}`}>
                 [{i + 1}]{' '}
-                <a href={sources[key].href} target="_blank" rel="noopener noreferrer" className="underline hover:text-hexa-magenta">
-                  {sources[key].label}
-                </a>
+                {'href' in sources[key] ? (
+                  <a href={(sources[key] as { href: string }).href} target="_blank" rel="noopener noreferrer" className="underline hover:text-hexa-magenta">
+                    {sources[key].label}
+                  </a>
+                ) : (
+                  sources[key].label
+                )}
               </li>
             ))}
           </ol>

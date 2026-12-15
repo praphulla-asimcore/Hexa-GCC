@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { CaseCard, CheckList, CtaBand, PageHero, SectionHeader } from '@/components/blocks';
 import { serviceContent } from '@/lib/service-content';
-import { caseStudies, finance, products, technology } from '@/lib/site';
+import { caseStudies, finance, marketPages, products, technology } from '@/lib/site';
 import SeoBreadcrumbs from '@/components/seo-breadcrumbs';
 import ServiceJsonLd from '@/components/service-json-ld';
 
@@ -35,7 +35,7 @@ export default function ServicePage({ slug }: { slug: 'finance' | 'technology' }
             <div className="card p-7"><h3 className="text-xl font-bold">Transition and review</h3><p className="text-muted mt-3">Agree acceptance criteria for initial work cycles, then review quality, exceptions and backlog through the governance cadence. Extend scope only when responsibilities are clear.</p></div>
           </div>
           <div className="mt-8 flex flex-wrap gap-6">
-            <Link href="/accounting-outsourcing-australia" className="font-bold text-hexa-magenta underline">Accounting outsourcing for Australian firms</Link>
+            {marketPages.map((m) => <Link key={m.href} href={m.href} className="font-bold text-hexa-magenta underline">{m.label}</Link>)}
             <Link href="/offshore-accounting-teams" className="font-bold text-hexa-magenta underline">Dedicated offshore accounting teams</Link>
             <Link href="/security" className="font-bold text-hexa-magenta underline">Security and data controls</Link>
             <Link href="/insights/outsourcing-month-end-close-controls" className="font-bold text-hexa-magenta underline">Guide to month-end close handoffs</Link>

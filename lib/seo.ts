@@ -19,6 +19,7 @@ export function pageMetadata(path: string, title: string, description: string): 
 // Add only canonical, public, indexable pages. Do not manufacture lastmod dates.
 export const publicRoutes = [
   '/', '/support', '/delivery', '/centre', '/finance', '/technology',
+  '/accounting-outsourcing-malaysia', '/accounting-outsourcing-singapore',
   '/accounting-outsourcing-australia', '/offshore-accounting-teams',
   '/hexa-intelligence', '/case-studies', '/about', '/why-nepal',
   '/security', '/faq', '/careers', '/call', '/privacy', '/terms', '/leadership',

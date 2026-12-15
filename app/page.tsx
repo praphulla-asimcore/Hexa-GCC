@@ -13,15 +13,16 @@ import {
 } from '@/components/blocks';
 import HexHive from '@/components/hex-hive';
 import { FlowDiagram } from '@/components/tech';
-import { ACCA_REF, RETENTION, caseStudies, featuredCaseIds, towers } from '@/lib/site';
+import { ACCA_REF, GO_LIVE, READY_BENCH, RETENTION, TARGET_MARKETS, caseStudies, featuredCaseIds, towers } from '@/lib/site';
+import { EngineeredCapacity, PilotPlan } from '@/components/engineered-capacity';
 
-export const metadata: Metadata = pageMetadata('/', 'AI-Enabled Finance and Technology Capability Centre, Built and Run for You | Hexa', 'Finance and accounting outsourcing, technology teams and dedicated capability centres, run from our Kathmandu delivery centre with Hexa Intelligence automation built in. For growing companies in Australia, the UK, the US and Asia.');
+export const metadata: Metadata = pageMetadata('/', 'AI-Enabled Finance and Technology Capability Centre, Built and Run for You | Hexa', 'Finance and accounting outsourcing, technology teams and dedicated capability centres, run from our Kathmandu delivery centre with Hexa Intelligence automation built in. For growing companies in Malaysia, Singapore, Australia, the UK, the US and Asia.');
 
 const whyHexa = [
   {
     icon: Repeat,
-    title: `${RETENTION} team retention`,
-    body: 'People stay, so knowledge of your work stays. When someone does leave, the replacement guarantee and documented procedures cover the handover.',
+    title: `${RETENTION} team retention. Clients stay too.`,
+    body: 'People stay, so knowledge of your work stays, and when someone does leave, the replacement guarantee covers the handover. Clients stay and grow: one has gone from 4 professionals to 45, including headcount committed for 2027.',
   },
   {
     icon: ShieldCheck,
@@ -53,7 +54,7 @@ export default function HomePage() {
             An AI-enabled finance and technology capability centre, <span className="gradient-text">built and run for you.</span>
           </>
         }
-        subline="Finance and Technology teams for growing companies in Australia, the UK, the US and Asia, run from our Kathmandu delivery centre with Hexa Intelligence automation built in."
+        subline={`Dedicated finance and technology professionals who join your team and work inside your systems, for growing companies in ${TARGET_MARKETS}. ${READY_BENCH} accredited professionals ready to deploy from our Kathmandu centre, live in ${GO_LIVE}.`}
         primary={{ label: 'Book a 20-minute call', href: '/call' }}
         secondary={{ label: 'See our products', href: '#products' }}
         video={{ src: '/hexa-hero.mp4', poster: '/hexa-hero-poster.jpg' }}
@@ -61,6 +62,8 @@ export default function HomePage() {
       >
         <ProofBar />
       </PageHero>
+
+      <EngineeredCapacity />
 
       <ProductLadder id="products" />
 
@@ -99,7 +102,7 @@ export default function HomePage() {
                 How work runs through an engagement.
               </h2>
               <p className="mt-5 text-muted text-lg leading-relaxed">
-                From month 3, our own engineers build apps to your needs: automation, checks and reporting that run inside
+                We learn your process for three months, then, if you choose, our own engineers automate it: automation, checks and reporting that run inside
                 your systems, under your controls, with our team reviewing what the checks hold back.
               </p>
             </div>
@@ -152,6 +155,8 @@ export default function HomePage() {
           </ul>
         </div>
       </section>
+
+      <PilotPlan />
 
       <CtaBand />
     </>

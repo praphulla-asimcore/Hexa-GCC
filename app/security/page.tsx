@@ -7,6 +7,13 @@ import {
   CalendarClock,
   ClipboardCheck,
   Eye,
+  Laptop,
+  Mail,
+  Bot,
+  Cloud,
+  Home,
+  GraduationCap,
+  Lock,
   FileSpreadsheet,
   KeyRound,
   Landmark,
@@ -28,7 +35,7 @@ const layers = [
   },
   {
     title: 'People and process under ISO 27001',
-    body: 'Background checks before onboarding. Role-based access, reviewed regularly. Clean-desk and device policies. Confidentiality obligations in every employment contract. All run under our ISO 27001 certified management system.',
+    body: 'Background checks before onboarding. Role-based access, reviewed regularly. Entity and individual NDAs, a dedicated team, and Hexa’s own building with 24-hour security. All run under our ISO 27001 certified management system.',
   },
   {
     title: 'Files protected wherever they go',
@@ -57,6 +64,27 @@ const keyControls = [
   },
 ];
 
+const dlp = [
+  'Encrypted all the time: at rest, in transit and while in use',
+  'A unique key per file: AES-256, with keys managed by you',
+  'Revoke or destroy keys, and shared copies become unreadable',
+];
+
+const endpoint = [
+  'Managed devices only: patched, protected and monitored 24/7',
+  'USB and removable media blocked, so there are no local copies',
+  'Remote lock and wipe if a device is lost or someone leaves',
+];
+
+const monitoring = [
+  { icon: Laptop, title: '24-hour endpoint monitoring', body: 'File transfers, application use, USB connections, printing and screen capture on every device, 24 hours a day, in the office or at home.' },
+  { icon: Mail, title: 'Email DLP', body: 'Attachments, forwarding and personal webmail are watched. The accidental send and the deliberate leak are caught before they become a breach you must report.' },
+  { icon: Bot, title: 'AI tool visibility, including shadow AI', body: 'We see which AI tools are used, and security is alerted in real time when sensitive data is fed into one you have not approved.' },
+  { icon: Cloud, title: 'Microsoft 365 integration', body: 'SharePoint, Teams, OneDrive and Exchange monitored for unusual access, bulk downloads, external sharing and data moving outside normal patterns.' },
+  { icon: Home, title: 'Work-from-home security', body: 'The same protection follows remote and hybrid work: home networks, personal devices and remote access. No gap when people leave the office.' },
+  { icon: GraduationCap, title: 'Automated user education', body: 'When risky behaviour is detected, the professional is coached at that moment, not in an annual training session nobody remembers.' },
+];
+
 const financeFiles = [
   { icon: Wallet, title: 'Payroll registers and payslips', body: 'Personal and salary data, protected from export to delivery.' },
   { icon: Landmark, title: 'Bank and payment files', body: 'Account details encrypted end to end, with every access logged.' },
@@ -76,6 +104,7 @@ const credentials = [
   { icon: BadgeCheck, label: 'ISO 9001 certified (quality)' },
   { icon: Award, label: `ACCA Approved Employer (ref ${ACCA_REF})` },
   { icon: KeyRound, label: 'Persistent file encryption with client-held keys' },
+  { icon: Lock, label: 'Data loss prevention and endpoint management on every device' },
 ];
 
 export default function SecurityPage() {
@@ -164,6 +193,36 @@ export default function SecurityPage() {
 
       <section className="section">
         <div className="container-hexa">
+          <SectionHeader
+            eyebrow="Data loss prevention and endpoint management"
+            title="Encryption protects the file. Monitoring protects the moment."
+            intro="Every device that touches your work is managed by Hexa and watched around the clock, so risk is caught as it happens."
+          />
+          <div className="grid gap-5 md:grid-cols-2 mb-12">
+            <div className="card p-7">
+              <h3 className="text-xl font-bold mb-5">Data loss prevention and encryption</h3>
+              <CheckList items={dlp} />
+            </div>
+            <div className="card p-7">
+              <h3 className="text-xl font-bold mb-5">Endpoint management</h3>
+              <CheckList items={endpoint} />
+            </div>
+          </div>
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {monitoring.map(({ icon: Icon, title, body }) => (
+              <li key={title} className="card p-7">
+                <Icon className="w-6 h-6 text-hexa-magenta mb-4" aria-hidden />
+                <h3 className="font-bold text-lg">{title}</h3>
+                <p className="mt-2 text-muted leading-relaxed">{body}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 text-sm text-muted">Monitoring covers Hexa-managed devices and accounts used on your work.</p>
+        </div>
+      </section>
+
+      <section className="section bg-hexa-soft">
+        <div className="container-hexa">
           <SectionHeader eyebrow="Where it matters in finance work" title="Built for the files finance teams actually move." />
           <ul className="grid gap-4 sm:grid-cols-2">
             {financeFiles.map(({ icon: Icon, title, body }) => (
@@ -188,7 +247,7 @@ export default function SecurityPage() {
         HOLD: named proof and testimonial. Replace this line only after written client
         approval is received. Do not add any client name, logo or quote here until then.
       */}
-      <section className="bg-hexa-soft">
+      <section className="border-y border-black/5">
         <div className="container-hexa py-10 md:py-12">
           <p className="text-lg sm:text-xl font-bold leading-snug max-w-3xl">
             Our security controls are already in use for clients in data-sensitive industries, including information

@@ -45,20 +45,40 @@ const journey = [
     body: 'An AI developer joins your engagement alongside the delivery team, working only through access you grant and can withdraw.',
   },
   {
-    when: 'Months 1 and 2',
-    title: 'Map',
-    body: 'While we take over the work and run it to your process, your AI developer maps where time goes, where errors creep in and what can be automated.',
+    when: 'Months 1 to 3',
+    title: 'Learn',
+    body: 'Your team runs the process and writes the desk procedures, while your AI developer maps every step, exception and hand-off, and where time goes.',
   },
   {
     when: 'Month 3',
-    title: 'Automate',
-    body: 'Automation goes live in your operation: apps from our two suites, configured to your process, and new apps built where nothing fits.',
+    title: 'Design',
+    body: 'Our AI and Automation team reviews the mapped process with you and agrees where automation and AI agents fit, if you choose to go ahead.',
   },
   {
-    when: 'From then on',
-    title: 'Improve',
-    body: 'Apps are maintained by the team that built them and change as your operation changes. Each one you add makes the next easier.',
+    when: 'Month 4 onwards',
+    title: 'Build and run',
+    body: 'Our AI engineers build automation and AI agents around your proven workflow, starting from our two suites. Your team moves up to review and judgement, and the apps change as your operation changes.',
   },
+];
+
+// Proof points from the Finance GCC client deck: Hexa internal data, December 2026.
+const ownBooks = [
+  { figure: '12 hrs', label: 'Saved per entity, every month' },
+  { figure: 'Live', label: 'Group view, IAS 21 compliant: day rates, closing-rate revaluation, translation to group currency' },
+  { figure: '100%', label: 'Statutory obligations prepared, reviewed, approved, filed and paid on time' },
+];
+
+const director = [
+  { figure: '30+', label: 'Years in enterprise technology' },
+  { figure: '32+', label: 'Implementations, 11+ countries' },
+  { figure: '12', label: 'Patents' },
+  { figure: 'RM 50M+', label: 'R&D grants secured' },
+];
+
+const directorRecord = [
+  'Lead architect on payment systems across Asia',
+  'Agentic AI already deployed for a financial institution and a chip manufacturer',
+  'Has worked with Malaysia’s central bank, tax authority and major banks',
 ];
 
 const automates = [
@@ -148,7 +168,7 @@ export default function HexaIntelligencePage() {
           <SectionHeader
             eyebrow="From signature to automation"
             title="What happens after you sign."
-            intro="Hexa Intelligence is included in every product: Support, Delivery and Centre. Your AI developer works inside the engagement, with the same controls as the rest of our team."
+            intro="We learn your process for three months, then automate it. Mapping and the month-3 review are part of every product; the automation built for you is priced on request and belongs to you. Your AI developer works inside the engagement, with the same controls as the rest of our team."
           />
           <div className="relative">
             <div className="hidden lg:block absolute top-[22px] left-[12%] right-[12%] gradient-rule" aria-hidden />
@@ -170,6 +190,49 @@ export default function HexaIntelligencePage() {
               ))}
             </ol>
           </div>
+        </div>
+      </section>
+
+      <section className="section-dark section">
+        <div className="blob blob-magenta w-[460px] h-[460px] -top-32 -left-32" aria-hidden />
+        <div className="container-hexa">
+          <SectionHeader
+            eyebrow="Proven on our own books first"
+            title="We built this for ourselves. Then we build yours."
+            intro="Our team has run Hexa’s own finance across 10 countries, Malaysia included, and automated it before offering it to clients."
+          />
+          <dl className="grid gap-4 md:grid-cols-3">
+            {ownBooks.map((item) => (
+              <div key={item.label} className="glass p-6">
+                <dt className="sr-only">{item.label}</dt>
+                <dd className="gradient-text text-4xl font-bold tracking-tight">{item.figure}</dd>
+                <dd className="mt-2 text-on-dark-muted leading-snug">{item.label}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-16 grid gap-10 lg:grid-cols-2">
+            <div>
+              <p className="eyebrow mb-4">Who designs your automation</p>
+              <h3 className="text-2xl font-bold">
+                Our <Link href="/leadership" className="underline decoration-white/30 hover:text-[#FF6DB8]">Director of AI Engineering</Link>
+              </h3>
+              <dl className="mt-6 grid grid-cols-2 gap-4">
+                {director.map((item) => (
+                  <div key={item.label}>
+                    <dt className="sr-only">{item.label}</dt>
+                    <dd className="gradient-text text-3xl font-bold tracking-tight">{item.figure}</dd>
+                    <dd className="text-on-dark-muted text-sm mt-1">{item.label}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <div className="lg:pt-10">
+              <CheckList items={directorRecord} dark />
+            </div>
+          </div>
+          <p className="mt-14 pt-10 border-t border-white/10 text-xl font-bold max-w-3xl">
+            After three months learning your process, we build yours: in your systems, around your workflow, and it belongs to you.
+          </p>
         </div>
       </section>
 

@@ -30,7 +30,7 @@ export const faqCategories: FaqCategory[] = [
       {
         question: 'Who is Hexa for?',
         answer:
-          'Growing companies in Australia, the UK, the US and Asia that need finance or technology work done well without building a team locally.',
+          'Growing companies in Malaysia, Singapore, Australia, the UK, the US and across Asia that need finance or technology work done well without building a team locally. For accounting and audit firms, we deliver the same work for your clients.',
       },
       {
         question: 'How do we start?',
@@ -40,11 +40,11 @@ export const faqCategories: FaqCategory[] = [
       {
         question: 'How quickly can a team be in place?',
         answer:
-          'Typically 2 to 3 weeks from signed proposal to the first team member working, depending on role and seniority.',
+          'Within 7 to 10 days. We have 150+ accredited professionals (ICAN, ACCA, ICAEW) on the bench in Kathmandu. After a scoping call we shortlist and test candidates by day 3 to 8, you interview and choose, and your team is working in your systems by day 10.',
       },
       {
         question: 'Is there a pilot option?',
-        answer: 'Yes. Many clients start with a 90-day pilot: one or two people on a defined scope, before scaling.',
+        answer: 'Yes. Most clients start with two to four professionals on one process, such as month-end close or audit preparation. By day 90 it is judged on close day, filings on time and review points cleared. Then you scale, adjust or exit on 30 days’ notice.',
       },
     ],
   },
@@ -241,12 +241,12 @@ export const faqCategories: FaqCategory[] = [
       {
         question: 'What is Hexa Intelligence?',
         answer:
-          'Our in-house apps. From month 3 of an engagement, our own engineers build apps to your needs: automation, checks and reporting that make your operation faster, more controlled and easier to run.',
+          'Our engineered delivery method and in-house apps. For the first three months your team runs the process and maps every step. In month 3 our AI and Automation team agrees with you where automation and AI agents fit, and from month 4 our engineers build them around your proven workflow, in your systems.',
         link: { label: 'See the apps', href: '/hexa-intelligence' },
       },
       {
         question: 'Does it cost extra?',
-        answer: 'No. Hexa Intelligence apps are included in every product, from month 3 of an engagement.',
+        answer: 'Process mapping, desk procedures and the month-3 automation review are part of every product. The automation and AI agents built for you from month 4 are priced on request, once you have agreed the scope, and they belong to you.',
       },
       {
         question: 'Does it access or store our data?',
