@@ -51,7 +51,7 @@ export default function HomePage() {
         eyebrow="Finance and Technology shared services"
         title={
           <>
-            An AI-enabled finance and technology capability centre, <span className="gradient-text">built and run for you.</span>
+            Finance and technology capacity, <span className="gradient-text">built to scale with you.</span>
           </>
         }
         subline="Finance and Technology teams for growing companies in Australia, the UK, the US and Asia, run from our Kathmandu delivery centre with Hexa Intelligence automation built in."
