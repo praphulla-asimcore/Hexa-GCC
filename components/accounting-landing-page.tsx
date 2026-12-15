@@ -35,7 +35,7 @@ export default function AccountingLandingPage({ content }: { content: Accounting
         {[
           { href: '/support', title: 'Dedicated capacity: Hexa Support', body: 'You assign priorities and retain the process. Hexa provides capacity and internal quality review.' },
           { href: '/delivery', title: 'Managed process: Hexa Delivery', body: 'Agree a defined function, deliverables, review points and service levels, with Hexa accountable for delivery.' },
-          { href: '/centre', title: 'A wider operation: Hexa Centre', body: 'Bring several functions together under dedicated leadership and a joint governance model.' },
+          { href: '/centre', title: 'As you scale: Hexa Centre', body: 'Not a separate product. As your team grows across functions, we organise it under dedicated leadership and a joint governance model.' },
         ].map(model => <Link href={model.href} key={model.href} className="card card-link p-7">
           <h3 className="text-xl font-bold">{model.title}</h3><p className="text-muted mt-3 leading-relaxed">{model.body}</p></Link>)}
       </div>

@@ -106,17 +106,17 @@ export const productContent: Record<ProductSlug, ProductPageContent> = {
     ],
     next: {
       kind: 'move-up',
-      title: 'Running several functions with us?',
-      body: 'Move to Hexa Centre when you want several functions run as one centre, with its own leadership and governance, under your brand.',
+      title: 'Growing across several functions?',
+      body: 'As your scope grows, we organise your team as your own centre, with its own leadership and governance, under your brand. Nothing new to buy: it is how your engagement scales.',
       href: '/centre',
-      label: 'See Hexa Centre',
+      label: 'How teams scale',
     },
   },
   centre: {
     metaDescription:
-      'Hexa Centre is your own Finance, Technology or Blended shared services centre, run by Hexa with its own leadership and governance. Build-Operate-Transfer available.',
+      'Hexa Centre is how Hexa Support and Hexa Delivery teams are structured as they scale: one Finance, Technology or Blended centre with its own leadership and governance. Build-Operate-Transfer available.',
     whoFor: [
-      'Groups running finance or technology across several entities or markets.',
+      'Clients whose Support or Delivery teams now cover several functions, entities or markets.',
       'Companies that want their own capability centre without setting up an entity, office and leadership team abroad.',
       'Leaders who may want to own the centre outright in the long term.',
     ],

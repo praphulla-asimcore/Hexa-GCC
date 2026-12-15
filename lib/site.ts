@@ -57,18 +57,25 @@ export const products: Product[] = [
     financeExample: 'Full record-to-report, close, tax and payroll compliance',
     technologyExample: 'Feature delivery inside your product team',
   },
-  {
+];
+
+// Hexa Centre is not a product or a service: it is the structure a client's
+// Support and Delivery teams grow into as they scale across functions.
+export const hexaCentre: Product =
+{
     slug: 'centre',
     name: 'Hexa Centre',
     href: '/centre',
-    promise: 'Your own shared services centre, without building one.',
+    promise: 'The structure your team grows into.',
     definition:
-      'Your own shared services centre, run by Hexa: several functions, own leadership, governance, your brand.',
-    navLine: 'Your own shared services centre, run by Hexa',
+      'Not a separate product. As your Support and Delivery teams grow across several functions, we organise them as your own centre, with its own leadership and governance, under your brand.',
+    navLine: 'How your team is structured as it scales',
     financeExample: 'R2R, P2P and O2C, consolidation and an audit bench',
     technologyExample: 'An end-to-end product stream with technical leadership',
-  },
-];
+  };
+
+/** Products plus the scale structure, for page lookups only. */
+export const engagements: Product[] = [...products, hexaCentre];
 
 export type ProcessArea = { name: string; description: string };
 
@@ -131,6 +138,7 @@ export const navigation: { label: string; href?: string; items?: NavLink[] }[] =
       { label: 'About Hexa', href: '/about', description: 'Group story, credentials and controls' },
       { label: 'Leadership', href: '/leadership', description: 'Meet the people who lead Hexa' },
       { label: 'Why Nepal', href: '/why-nepal', description: 'Our primary delivery centre in Kathmandu' },
+      { label: 'As you scale: Hexa Centre', href: '/centre', description: 'How your team is structured as it grows' },
     ],
   },
   {

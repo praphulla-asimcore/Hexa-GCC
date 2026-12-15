@@ -9,6 +9,7 @@ import {
   Tower,
   included,
   products,
+  hexaCentre,
 } from '@/lib/site';
 
 type Cta = { label: string; href: string };
@@ -159,11 +160,11 @@ export function ProductLadder({ id, heading = 'Start where you are.' }: { id?: s
         <SectionHeader
           eyebrow="Products"
           title={heading}
-          intro="Every engagement pairs a service with a product. Start where you are. Grow without switching partner."
+          intro="Every engagement pairs a service with a product. Start with Support or Delivery, and grow without switching partner."
         />
         <div className="relative">
-          <div className="hidden lg:block absolute top-[38px] left-[16%] right-[16%] gradient-rule" aria-hidden />
-          <ol className="relative grid gap-4 lg:grid-cols-3 lg:gap-6">
+          <div className="hidden lg:block absolute top-[38px] left-[25%] right-[25%] gradient-rule" aria-hidden />
+          <ol className="relative grid gap-4 lg:grid-cols-2 lg:gap-6">
             {products.map((p, i) => (
               <li key={p.slug}>
                 <Link href={p.href} className="glass block h-full p-7 transition-colors hover:border-white/30">
@@ -192,6 +193,14 @@ export function ProductLadder({ id, heading = 'Start where you are.' }: { id?: s
               </li>
             ))}
           </ol>
+          <Link href="/centre" className="glass mt-4 lg:mt-6 grid gap-3 p-7 md:grid-cols-[auto_1fr_auto] md:items-center md:gap-8 transition-colors hover:border-white/30">
+            <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#FF6DB8]">As you scale</span>
+            <span>
+              <span className="block text-xl font-bold">Hexa Centre</span>
+              <span className="mt-1 block text-on-dark-muted leading-relaxed">{hexaCentre.definition}</span>
+            </span>
+            <span className="inline-flex items-center gap-2 font-bold text-[#FF6DB8]">How teams scale <ArrowRight className="w-4 h-4" aria-hidden /></span>
+          </Link>
         </div>
       </div>
     </section>

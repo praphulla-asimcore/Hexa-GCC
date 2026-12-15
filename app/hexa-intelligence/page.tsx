@@ -148,7 +148,7 @@ export default function HexaIntelligencePage() {
           <SectionHeader
             eyebrow="From signature to automation"
             title="What happens after you sign."
-            intro="Hexa Intelligence is included in every product: Support, Delivery and Centre. Your AI developer works inside the engagement, with the same controls as the rest of our team."
+            intro="Hexa Intelligence is included in every engagement, Support or Delivery, and stays with your team as it scales into a centre. Your AI developer works inside the engagement, with the same controls as the rest of our team."
           />
           <div className="relative">
             <div className="hidden lg:block absolute top-[22px] left-[12%] right-[12%] gradient-rule" aria-hidden />

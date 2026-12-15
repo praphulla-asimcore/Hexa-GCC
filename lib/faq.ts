@@ -54,25 +54,25 @@ export const faqCategories: FaqCategory[] = [
     title: 'Products and engagement models',
     items: [
       {
-        question: 'What’s the difference between Hexa Support, Delivery and Centre?',
-        answer: 'Each product sets how much of the work Hexa owns.',
+        question: 'What’s the difference between Hexa Support and Hexa Delivery, and where does Hexa Centre fit?',
+        answer: 'There are two products, and each sets how much of the work Hexa owns. Hexa Centre is not a product: it is how your team is structured as it scales.',
         points: [
           { term: 'Hexa Support', text: 'Extra capacity you direct. You keep the process; we take the workload.' },
           { term: 'Hexa Delivery', text: 'We run a function to agreed service levels, and Hexa is accountable for quality.' },
           {
             term: 'Hexa Centre',
-            text: 'Your own shared services centre, run by Hexa, with several functions, its own leadership and governance, under your brand.',
+            text: 'Not something you buy. When your Support or Delivery team grows across several functions, we organise it as your own centre, with its own leadership and governance, under your brand.',
           },
         ],
       },
       {
         question: 'Can we move between products?',
         answer:
-          'Yes. That’s how the model is designed. Start with Support and move to Delivery or Centre as trust and scope grow, without changing partner.',
+          'Yes. That’s how the model is designed. Start with Support and move to Delivery as trust and scope grow, without changing partner. At scale, your team is organised as your own centre.',
       },
       {
         question: 'Do we manage the team, or do you?',
-        answer: 'In Support, you direct day-to-day work. In Delivery and Centre, Hexa manages the team and answers to you for results.',
+        answer: 'In Support, you direct day-to-day work. In Delivery, and once your team is organised as a centre, Hexa manages the team and answers to you for results.',
       },
     ],
   },
@@ -117,7 +117,7 @@ export const faqCategories: FaqCategory[] = [
       },
       {
         question: 'Can you provide technical leadership, not just developers?',
-        answer: 'Yes, through Hexa Centre, which includes technical leadership for an end-to-end product stream.',
+        answer: 'Yes. As a technology team scales into its own centre, it includes technical leadership for an end-to-end product stream.',
       },
     ],
   },
@@ -180,7 +180,7 @@ export const faqCategories: FaqCategory[] = [
       },
       {
         question: 'Is file encryption included?',
-        answer: 'Yes. Persistent file encryption is included in every product: Hexa Support, Hexa Delivery and Hexa Centre.',
+        answer: 'Yes. Persistent file encryption is included in every engagement, from Hexa Support and Hexa Delivery through to a full centre.',
       },
     ],
   },
@@ -192,7 +192,7 @@ export const faqCategories: FaqCategory[] = [
       {
         question: 'How is pricing structured?',
         answer:
-          'Usually a monthly fee per team member, based on role and seniority. Delivery and Centre engagements can be priced on scope and service levels.',
+          'Usually a monthly fee per team member, based on role and seniority. Delivery engagements, and teams organised as a centre, can be priced on scope and service levels.',
       },
       {
         question: 'What does the price include?',

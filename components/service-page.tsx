@@ -63,7 +63,7 @@ export default function ServicePage({ slug }: { slug: 'finance' | 'technology' }
           <SectionHeader
             eyebrow="Which product fits"
             title="Pick how much of it we own."
-            intro="The same services, delivered three ways. Most clients start with one and move up."
+            intro="The same services, delivered two ways. As your team grows across functions, we organise it as your own centre."
           />
           <div className="grid gap-4">
             {content.fit.map((row) => {

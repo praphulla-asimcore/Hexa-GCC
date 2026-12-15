@@ -35,7 +35,7 @@ export const insights: Insight[] = [
         'If the initial work shows that procedures are incomplete, resolve those gaps explicitly. You may need process design before additional capacity, or a different balance between client direction and provider ownership. Record the decision and update responsibilities rather than letting the engagement drift into a model neither side priced or planned.',
       ] },
       { heading: 'How this maps to Hexa', paragraphs: [
-        'Hexa Support provides capacity that you direct within your process. Hexa Delivery runs an agreed function to service levels. Hexa Centre brings several functions under dedicated leadership and governance. Use the service and operating-model pages below to scope a conversation around the work you need done.',
+        'Hexa Support provides capacity that you direct within your process. Hexa Delivery runs an agreed function to service levels. As the work grows across several functions, Hexa organises the team as your own centre, with dedicated leadership and governance. Use the service and operating-model pages below to scope a conversation around the work you need done.',
         'The right choice depends on your workload, management capacity and required controls. Confirm legal, regulatory and professional sign-off responsibilities with the relevant advisers; this guide is an operating-model comparison, not jurisdiction-specific professional advice.',
       ] },
     ],

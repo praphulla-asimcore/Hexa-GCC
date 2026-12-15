@@ -13,7 +13,7 @@ export const serviceContent: Record<'finance' | 'technology', ServicePageContent
   finance: {
     metaTitle: 'Finance Shared Services & Accounting Outsourcing',
     metaDescription:
-      'Record-to-report, procure-to-pay, order-to-cash, payroll, tax, audit support and FP&A, run as Hexa Support, Hexa Delivery or a Finance Centre.',
+      'Record-to-report, procure-to-pay, order-to-cash, payroll, tax, audit support and FP&A, run as Hexa Support or Hexa Delivery, organised as your own Finance Centre as you scale.',
     subline:
       'Bookkeeping to group reporting, run inside your systems with review built in. For CFOs, finance directors and accounting firm partners.',
     fit: [
@@ -26,11 +26,6 @@ export const serviceContent: Record<'finance' | 'technology', ServicePageContent
         product: 'delivery',
         need: 'You want close, tax and payroll delivered on a calendar.',
         example: 'A growing company hands over record-to-report and its monthly close pack.',
-      },
-      {
-        product: 'centre',
-        need: 'You run finance across several entities or markets.',
-        example: 'A Singapore group moves R2R, P2P and O2C into one centre with its own leadership.',
       },
     ],
     controls: [
@@ -64,7 +59,7 @@ export const serviceContent: Record<'finance' | 'technology', ServicePageContent
   technology: {
     metaTitle: 'Technology Shared Services: Engineering, QA, Cloud and Data',
     metaDescription:
-      'Product engineering, QA and test automation, cloud and DevOps, data and AI automation, and application support, run as Hexa Support, Hexa Delivery or a Technology Centre.',
+      'Product engineering, QA and test automation, cloud and DevOps, data and AI automation, and application support, run as Hexa Support or Hexa Delivery, organised as your own Technology Centre as you scale.',
     subline:
       'Engineering, QA, cloud and data work delivered inside your product team. For CTOs, VPs of Engineering and heads of product.',
     fit: [
@@ -77,11 +72,6 @@ export const serviceContent: Record<'finance' | 'technology', ServicePageContent
         product: 'delivery',
         need: 'You want a stream of work run to agreed service levels.',
         example: 'An Australian SaaS company has its QA and releases run to SLA.',
-      },
-      {
-        product: 'centre',
-        need: 'You want an end-to-end product stream with its own technical leadership.',
-        example: 'A software company has a full delivery centre built and run under its brand.',
       },
     ],
     controls: [

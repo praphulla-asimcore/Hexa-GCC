@@ -2,12 +2,13 @@ import Link from 'next/link';
 import { ArrowRight, Landmark, Code2 } from 'lucide-react';
 import { CheckList, CtaBand, IncludedGrid, PageHero, SectionHeader } from '@/components/blocks';
 import { productContent } from '@/lib/product-content';
-import { ProductSlug, products } from '@/lib/site';
+import { ProductSlug, engagements } from '@/lib/site';
 import SeoBreadcrumbs from '@/components/seo-breadcrumbs';
 import ServiceJsonLd from '@/components/service-json-ld';
 
 export default function ProductPage({ slug }: { slug: ProductSlug }) {
-  const product = products.find((p) => p.slug === slug)!;
+  const product = engagements.find((p) => p.slug === slug)!;
+  const isCentre = slug === 'centre';
   const content = productContent[slug];
   const columns = [
     { icon: Landmark, ...content.finance, href: '/finance' },
@@ -17,19 +18,19 @@ export default function ProductPage({ slug }: { slug: ProductSlug }) {
   return (
     <>
       <PageHero
-        eyebrow={product.name}
-        title={slug === 'centre' ? 'Global capability centre as a service.' : product.promise}
+        eyebrow={isCentre ? 'As you scale' : product.name}
+        title={isCentre ? 'Hexa Centre: the structure your team grows into.' : product.promise}
         subline={product.definition}
         primary={{ label: 'Request a proposal', href: '/call#proposal' }}
       />
 
       <SeoBreadcrumbs items={[{ name: product.name, path: product.href }]} />
-      <ServiceJsonLd name={product.name} description={product.definition} path={product.href}
-        serviceType={slug === 'centre' ? 'Managed global capability centre' : 'Managed shared services'} offers={['Finance & Accounting', 'Technology']} />
+      {!isCentre && <ServiceJsonLd name={product.name} description={product.definition} path={product.href}
+        serviceType="Managed shared services" offers={['Finance & Accounting', 'Technology']} />}
 
       {slug === 'centre' && <section className="section bg-hexa-soft"><div className="container-hexa">
-        <SectionHeader eyebrow="Managed GCC" title="Build the capability without starting with your own overseas operation."
-          intro="A global capability centre brings workstreams, people and leadership into one operating model. Hexa Centre is the managed option: Hexa builds and runs the operation, while you retain strategic direction through agreed governance." />
+        <SectionHeader eyebrow="How a team becomes a centre" title="You buy Support or Delivery. The centre is what it becomes at scale."
+          intro="Every engagement starts as Hexa Support or Hexa Delivery. When your team grows across several functions, we organise it as one centre, with its own leadership and governance, so it keeps running well at that size. You do not buy a centre on day one." />
         <div className="grid gap-5 md:grid-cols-3">
           <div className="card p-7"><h3 className="text-xl font-bold">Define the charter</h3><p className="text-muted mt-3">Agree functions, location requirements, systems, decision rights and success measures. Identify the leaders and approvals that remain with your organisation.</p></div>
           <div className="card p-7"><h3 className="text-xl font-bold">Build and transition</h3><p className="text-muted mt-3">Plan roles, process documentation, approved access and handover checkpoints. Agree readiness criteria for each workstream before moving it into steady-state delivery.</p></div>
@@ -41,7 +42,7 @@ export default function ProductPage({ slug }: { slug: ProductSlug }) {
       <section className="section">
         <div className="container-hexa grid gap-14 lg:grid-cols-2">
           <div>
-            <SectionHeader eyebrow="Who it is for" title={`Is ${product.name} right for you?`} />
+            <SectionHeader eyebrow="Who it is for" title={isCentre ? 'When a team becomes a centre.' : `Is ${product.name} right for you?`} />
             <CheckList items={content.whoFor} />
           </div>
           <div>
@@ -63,7 +64,7 @@ export default function ProductPage({ slug }: { slug: ProductSlug }) {
 
       <section className="section bg-hexa-soft">
         <div className="container-hexa">
-          <SectionHeader eyebrow="How it works" title="The same product, in Finance and in Technology." />
+          <SectionHeader eyebrow="How it works" title={isCentre ? 'The same structure, in Finance and in Technology.' : 'The same product, in Finance and in Technology.'} />
           <div className="grid gap-5 md:grid-cols-2">
             {columns.map(({ icon: Icon, title, items, href }) => (
               <div key={title} className="card p-7 flex flex-col">
@@ -94,7 +95,7 @@ export default function ProductPage({ slug }: { slug: ProductSlug }) {
 
       <section className="section bg-hexa-soft">
         <div className="container-hexa">
-          <SectionHeader eyebrow="Included" title="Included in every product." />
+          <SectionHeader eyebrow="Included" title={isCentre ? 'Included at every stage.' : 'Included in every product.'} />
           <IncludedGrid />
         </div>
       </section>
@@ -132,7 +133,7 @@ export default function ProductPage({ slug }: { slug: ProductSlug }) {
       </section>
 
       <CtaBand
-        title={`Talk to us about ${product.name}.`}
+        title={isCentre ? 'Talk to us about scaling your team.' : `Talk to us about ${product.name}.`}
         body="Tell us what you need run. We will come back with a scoped proposal."
         primary={{ label: 'Request a proposal', href: '/call#proposal' }}
         secondary={{ label: 'Book a 20-minute call', href: '/call' }}
