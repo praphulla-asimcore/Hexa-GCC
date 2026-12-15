@@ -93,7 +93,7 @@ export const faqCategories: FaqCategory[] = [
       {
         question: 'Do you understand our country’s accounting and tax rules?',
         answer:
-          'Our teams work to the standards and rules of the markets our clients operate in. Hexamatics Group has operated across 10 markets since 2002.',
+          'Our teams work to the standards and rules of the markets our clients operate in. Hexamatics Group has operated across 9 markets since 2002.',
       },
       {
         question: 'Are your accountants qualified?',

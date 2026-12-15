@@ -12,7 +12,7 @@ export const HEXAHIRE_URL = 'https://hexahire.hexamatics.online';
 export const JOBS_URL = `${HEXAHIRE_URL}/jobs`;
 export const TALENT_NETWORK_URL = `${HEXAHIRE_URL}/join`;
 
-export const GROUP_MARKET_COUNT = 10;
+export const GROUP_MARKET_COUNT = 9;
 export const RETENTION = '89.2%';
 export const ACCA_REF = '2000003846';
 
